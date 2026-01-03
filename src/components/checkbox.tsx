@@ -55,7 +55,7 @@ const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
     return (
       <BaseCheckbox.Root
         ref={ref}
-        checked={checked}
+        checked={checked as boolean | undefined}
         defaultChecked={defaultChecked}
         onCheckedChange={onCheckedChange}
         indeterminate={checked === 'indeterminate'}
