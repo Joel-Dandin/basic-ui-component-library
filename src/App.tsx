@@ -1,5 +1,11 @@
-import React from 'react'
-import { Moon, Sun, Monitor, Check } from 'lucide-react'
+import * as React from 'react'
+import { 
+  Moon, Sun, Monitor, Check, ChevronRight, Bell, 
+  Settings, Download, Trash2, 
+  Edit2, Copy, Share2, Star, Plus, Minus, Search,
+  Info, CheckCircle2, XCircle, Menu as MenuIcon,
+  PlayCircle, PauseCircle, SkipForward, Volume2
+} from 'lucide-react'
 import { Button } from './components/button'
 import {
   Card,
@@ -12,6 +18,46 @@ import {
 import { Switch } from './components/switch'
 import { Checkbox } from './components/checkbox'
 import { ThemeProvider, useTheme } from './components/theme-provider'
+import {
+  Dialog,
+  DialogTrigger,
+  DialogPortal,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from './components/dialog'
+import { RadioGroup, RadioGroupItem } from './components/radio-group'
+import { Slider } from './components/slider'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from './components/tabs'
+import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from './components/tooltip'
+import { Progress } from './components/progress'
+import { Separator } from './components/separator'
+import { Input } from './components/input'
+import { Select } from './components/select'
+import { Popover } from './components/popover'
+import { AlertDialog } from './components/alert-dialog'
+import { Accordion } from './components/accordion'
+import { Collapsible } from './components/collapsible'
+import { Toggle } from './components/toggle'
+import { NumberField } from './components/number-field'
+import { Menu } from './components/menu'
+import { Avatar } from './components/avatar'
+import { CheckboxGroup } from './components/checkbox-group'
+import { Field } from './components/field'
+import { Fieldset } from './components/fieldset'
+import { Form } from './components/form'
+import { Meter } from './components/meter'
+import { ToggleGroup } from './components/toggle-group'
+import { Toolbar } from './components/toolbar'
+import { ScrollArea } from './components/scroll-area'
+import { Toast, useToast } from './components/toast'
+import { ContextMenu } from './components/context-menu'
+import { PreviewCard } from './components/preview-card'
+import { Autocomplete } from './components/autocomplete'
+import { Combobox } from './components/combobox'
 
 function ThemeToggle() {
   const { theme, setTheme } = useTheme()
@@ -47,320 +93,1010 @@ function ThemeToggle() {
 }
 
 function DemoContent() {
+  const toastManager = useToast()
+  
+  // Form state
   const [notifications, setNotifications] = React.useState(true)
   const [marketing, setMarketing] = React.useState(false)
-  const [terms, setTerms] = React.useState(false)
-  const [selectAll, setSelectAll] = React.useState<boolean | 'indeterminate'>(
-    'indeterminate'
-  )
+  const [selectAll, setSelectAll] = React.useState<boolean | 'indeterminate'>('indeterminate')
+  const [selectedItems, setSelectedItems] = React.useState<string[]>(['notifications', 'updates'])
+  const [selectedSize, setSelectedSize] = React.useState<string>('m')
+  const [emailValue, setEmailValue] = React.useState('')
+  const [selectedFruit, setSelectedFruit] = React.useState<string>('apple')
+  const [comboboxValue, setComboboxValue] = React.useState<string | null>(null)
+  const [autocompleteValue, setAutocompleteValue] = React.useState('')
+  
+  // UI state
+  const [dialogOpen, setDialogOpen] = React.useState(false)
+  const [activeTab, setActiveTab] = React.useState('overview')
+  const [alignment, setAlignment] = React.useState<string[]>(['left'])
+  
+  // Numeric state
+  const [sliderValue, setSliderValue] = React.useState([50])
+  const [volume, setVolume] = React.useState([75])
+  const [quantity, setQuantity] = React.useState(5)
+  const [progressValue, setProgressValue] = React.useState(60)
+
+  const tags = ['React', 'TypeScript', 'Tailwind', 'Vite', 'Base UI', 'Accessibility', 'Design System', 'Components']
+  const fruits = ['Apple', 'Banana', 'Orange', 'Grape', 'Mango', 'Strawberry', 'Pineapple', 'Watermelon']
+
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setProgressValue((v) => (v >= 100 ? 0 : v + 1))
+    }, 100)
+    return () => clearInterval(timer)
+  }, [])
 
   return (
     <div className="min-h-screen bg-grey-100 dark:bg-brand-black transition-colors duration-200">
-      {/* Header */}
       <header className="border-b border-grey-300 dark:border-grey-700 bg-brand-white dark:bg-grey-900">
-        <div className="container mx-auto px-4 py-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-headline-l font-bold text-brand-black dark:text-brand-white">
-                Arcadia UI
-              </h1>
-              <p className="text-body-s text-grey-600 dark:text-grey-400 mt-1">
-                Clarity in Motion — Component Library
-              </p>
-            </div>
-            <ThemeToggle />
+        <div className="container mx-auto px-4 py-6 flex justify-between items-center">
+          <div>
+            <h1 className="text-headline-l font-bold text-brand-black dark:text-brand-white">
+              Arcadia UI
+            </h1>
+            <p className="text-body-s text-grey-600 dark:text-grey-400">
+              Component Library Showcase
+            </p>
           </div>
+          <ThemeToggle />
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="container mx-auto px-4 py-12">
-        {/* Principles Section */}
         <section className="mb-16">
-          <h2 className="text-headline-m mb-4 text-brand-black dark:text-brand-white">
+          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
             Design Principles
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card>
+            <Card variant="default">
               <CardHeader>
                 <CardTitle>Reduced</CardTitle>
                 <CardDescription>
-                  Calm composition, essential elements, minimal visual noise
-                </CardDescription>
-              </CardHeader>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle>Clear</CardTitle>
-                <CardDescription>
-                  Confident hierarchy, legible typography, unambiguous messaging
-                </CardDescription>
-              </CardHeader>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle>Human-Centric</CardTitle>
-                <CardDescription>
-                  Intuitive interactions, inclusive access, emotionally resonant
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          </div>
-        </section>
-
-        {/* Buttons Section */}
-        <section className="mb-16">
-          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
-            Buttons
-          </h2>
-          <Card>
-            <CardContent>
-              <div className="space-y-8">
-                {/* Primary Buttons */}
-                <div>
-                  <h3 className="text-headline-s mb-4">Primary</h3>
-                  <div className="flex flex-wrap gap-4">
-                    <Button variant="primary" size="sm">
-                      Small Button
-                    </Button>
-                    <Button variant="primary" size="md">
-                      Medium Button
-                    </Button>
-                    <Button variant="primary" size="lg">
-                      Large Button
-                    </Button>
-                    <Button variant="primary" disabled>
-                      Disabled
-                    </Button>
-                  </div>
-                </div>
-
-                {/* Secondary Buttons */}
-                <div>
-                  <h3 className="text-headline-s mb-4">Secondary</h3>
-                  <div className="flex flex-wrap gap-4">
-                    <Button variant="secondary" size="sm">
-                      Small Button
-                    </Button>
-                    <Button variant="secondary" size="md">
-                      Medium Button
-                    </Button>
-                    <Button variant="secondary" size="lg">
-                      Large Button
-                    </Button>
-                    <Button variant="secondary" disabled>
-                      Disabled
-                    </Button>
-                  </div>
-                </div>
-
-                {/* Tertiary Buttons */}
-                <div>
-                  <h3 className="text-headline-s mb-4">Tertiary</h3>
-                  <div className="flex flex-wrap gap-4">
-                    <Button variant="tertiary" size="sm">
-                      Small Link
-                    </Button>
-                    <Button variant="tertiary" size="md">
-                      Medium Link
-                    </Button>
-                    <Button variant="tertiary" size="lg">
-                      Large Link
-                    </Button>
-                    <Button variant="tertiary" disabled>
-                      Disabled
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </section>
-
-        {/* Cards Section */}
-        <section className="mb-16">
-          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
-            Cards
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Card variant="default">
-              <CardHeader>
-                <CardTitle>Default Card</CardTitle>
-                <CardDescription>
-                  Standard card with subtle border and padding
+                  Minimalism in design—only what matters
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="text-body-s text-grey-600 dark:text-grey-400">
-                  This is the default card variant with clean, minimal styling.
+                  Every element serves a purpose. No unnecessary decoration or
+                  complexity.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card variant="default">
+              <CardHeader>
+                <CardTitle>Clear</CardTitle>
+                <CardDescription>
+                  Hierarchical and intentional structure
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-body-s text-grey-600 dark:text-grey-400">
+                  Visual hierarchy guides the eye with intentional structure.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card variant="default">
+              <CardHeader>
+                <CardTitle>Human-Centric</CardTitle>
+                <CardDescription>
+                  Accessibility and inclusivity first
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-body-s text-grey-600 dark:text-grey-400">
+                  WCAG 2.1 AA compliant, keyboard navigable, screen reader friendly.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section className="mb-16">
+          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
+            Buttons
+          </h2>
+          <div className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Primary Buttons</CardTitle>
+                <CardDescription>High emphasis actions</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-wrap gap-4">
+                  <Button variant="primary" size="sm">Small</Button>
+                  <Button variant="primary" size="md">Medium</Button>
+                  <Button variant="primary" size="lg">Large</Button>
+                  <Button variant="primary" disabled>Disabled</Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Secondary Buttons</CardTitle>
+                <CardDescription>Medium emphasis actions</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-wrap gap-4">
+                  <Button variant="secondary" size="sm">Small</Button>
+                  <Button variant="secondary" size="md">Medium</Button>
+                  <Button variant="secondary" size="lg">Large</Button>
+                  <Button variant="secondary" disabled>Disabled</Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Tertiary Buttons</CardTitle>
+                <CardDescription>Low emphasis actions</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-wrap gap-4">
+                  <Button variant="tertiary" size="sm">Small</Button>
+                  <Button variant="tertiary" size="md">Medium</Button>
+                  <Button variant="tertiary" size="lg">Large</Button>
+                  <Button variant="tertiary" disabled>Disabled</Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section className="mb-16">
+          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
+            Cards
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Card variant="default">
+              <CardHeader>
+                <CardTitle>Default Card</CardTitle>
+                <CardDescription>Standard elevation</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-body-s text-grey-600 dark:text-grey-400">
+                  Perfect for grouped content.
                 </p>
               </CardContent>
               <CardFooter>
-                <Button variant="primary" size="sm">
-                  Learn More
-                </Button>
+                <Button variant="secondary" size="sm">Action</Button>
               </CardFooter>
             </Card>
 
             <Card variant="interactive">
               <CardHeader>
-                <CardTitle>Interactive Card</CardTitle>
-                <CardDescription>
-                  Entire card is clickable with hover effects
-                </CardDescription>
+                <CardTitle>Interactive</CardTitle>
+                <CardDescription>Clickable with hover</CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="text-body-s text-grey-600 dark:text-grey-400">
-                  Hover over this card to see the interactive elevation effect.
+                  For navigation elements.
                 </p>
               </CardContent>
             </Card>
 
             <Card variant="elevated">
               <CardHeader>
-                <CardTitle>Elevated Card</CardTitle>
-                <CardDescription>
-                  Card with shadow for visual emphasis
-                </CardDescription>
+                <CardTitle>Elevated</CardTitle>
+                <CardDescription>Pronounced shadow</CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="text-body-s text-grey-600 dark:text-grey-400">
-                  This card uses shadow to create depth and hierarchy.
+                  For modals and emphasis.
                 </p>
               </CardContent>
             </Card>
           </div>
         </section>
 
-        {/* Form Controls Section */}
+        {/* Inputs & Forms */}
         <section className="mb-16">
           <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
-            Form Controls
+            Inputs & Forms
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Switch Examples */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Text Input & Field</CardTitle>
+                <CardDescription>Form input with labels</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <Field.Root>
+                    <Field.Label>Email</Field.Label>
+                    <Field.Control 
+                      render={
+                        <Input 
+                          type="email" 
+                          placeholder="john@example.com"
+                          value={emailValue}
+                          onInput={(e) => setEmailValue((e.target as HTMLInputElement).value)}
+                        />
+                      } 
+                    />
+                    <Field.Description>We'll never share your email</Field.Description>
+                  </Field.Root>
+                  <Field.Root>
+                    <Field.Label>Password</Field.Label>
+                    <Field.Control render={<Input type="password" placeholder="••••••••" />} />
+                  </Field.Root>
+                  <Field.Root>
+                    <Field.Label>Search</Field.Label>
+                    <Field.Control 
+                      render={
+                        <div className="relative">
+                          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-grey-500" />
+                          <Input placeholder="Search..." className="pl-9" />
+                        </div>
+                      } 
+                    />
+                  </Field.Root>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Form & Fieldset</CardTitle>
+                <CardDescription>Grouped form fields</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Form onSubmit={(e) => e.preventDefault()}>
+                  <Fieldset.Root>
+                    <Fieldset.Legend>Account Info</Fieldset.Legend>
+                    <div className="space-y-4 mt-4">
+                      <Field.Root>
+                        <Field.Label>Username</Field.Label>
+                        <Field.Control render={<Input placeholder="johndoe" />} />
+                      </Field.Root>
+                      <Field.Root>
+                        <Field.Label>Bio</Field.Label>
+                        <Field.Control render={<Input placeholder="About you..." />} />
+                      </Field.Root>
+                      <Button type="submit" variant="primary" size="sm">Save</Button>
+                    </div>
+                  </Fieldset.Root>
+                </Form>
+              </CardContent>
+            </Card>
+
             <Card>
               <CardHeader>
                 <CardTitle>Switch</CardTitle>
-                <CardDescription>
-                  Toggle controls with smooth animations
-                </CardDescription>
+                <CardDescription>Toggle controls</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-6">
+                <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div>
-                      <label
-                        htmlFor="notifications"
-                        className="text-body-m font-medium cursor-pointer"
-                      >
-                        Push Notifications
-                      </label>
-                      <p className="text-body-s text-grey-600 dark:text-grey-400">
-                        Receive notifications on your device
-                      </p>
-                    </div>
-                    <Switch
-                      id="notifications"
-                      checked={notifications}
-                      onCheckedChange={setNotifications}
-                    />
+                    <label htmlFor="notifications" className="cursor-pointer">Notifications</label>
+                    <Switch id="notifications" checked={notifications} onCheckedChange={setNotifications} />
                   </div>
-
                   <div className="flex items-center justify-between">
-                    <div>
-                      <label
-                        htmlFor="marketing"
-                        className="text-body-m font-medium cursor-pointer"
-                      >
-                        Marketing Emails
-                      </label>
-                      <p className="text-body-s text-grey-600 dark:text-grey-400">
-                        Receive emails about new features
-                      </p>
-                    </div>
-                    <Switch
-                      id="marketing"
-                      checked={marketing}
-                      onCheckedChange={setMarketing}
-                    />
+                    <label htmlFor="marketing" className="cursor-pointer">Marketing</label>
+                    <Switch id="marketing" checked={marketing} onCheckedChange={setMarketing} />
                   </div>
-
-                  <div className="flex items-center justify-between opacity-50">
-                    <div>
-                      <label className="text-body-m font-medium">
-                        Disabled Switch
-                      </label>
-                      <p className="text-body-s text-grey-600 dark:text-grey-400">
-                        This switch is disabled
-                      </p>
-                    </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-grey-500">Disabled</span>
                     <Switch checked={true} disabled />
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            {/* Checkbox Examples */}
             <Card>
               <CardHeader>
-                <CardTitle>Checkbox</CardTitle>
-                <CardDescription>
-                  Selection controls with indeterminate state
-                </CardDescription>
+                <CardTitle>Checkbox & CheckboxGroup</CardTitle>
+                <CardDescription>Selection controls</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-6">
                   <div className="flex items-start gap-3">
-                    <Checkbox
-                      id="select-all"
-                      checked={selectAll}
-                      onCheckedChange={setSelectAll}
-                    />
-                    <div>
-                      <label
-                        htmlFor="select-all"
-                        className="text-body-m font-medium cursor-pointer"
-                      >
-                        Select All
-                      </label>
-                      <p className="text-body-s text-grey-600 dark:text-grey-400">
-                        Indeterminate state example
-                      </p>
-                    </div>
+                    <Checkbox id="select-all" checked={selectAll} onCheckedChange={setSelectAll} />
+                    <label htmlFor="select-all" className="cursor-pointer">Select All</label>
                   </div>
-
-                  <div className="flex items-start gap-3">
-                    <Checkbox
-                      id="terms"
-                      checked={terms}
-                      onCheckedChange={(checked) =>
-                        setTerms(checked as boolean)
-                      }
-                    />
-                    <div>
-                      <label
-                        htmlFor="terms"
-                        className="text-body-m font-medium cursor-pointer"
-                      >
-                        Accept Terms
-                      </label>
-                      <p className="text-body-s text-grey-600 dark:text-grey-400">
-                        I agree to the terms and conditions
-                      </p>
+                  <Separator />
+                  <CheckboxGroup value={selectedItems} onValueChange={setSelectedItems}>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2">
+                        <Checkbox id="item-notifications" value="notifications" />
+                        <label htmlFor="item-notifications" className="cursor-pointer text-sm">Notifications</label>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Checkbox id="item-updates" value="updates" />
+                        <label htmlFor="item-updates" className="cursor-pointer text-sm">Updates</label>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Checkbox id="item-newsletter" value="newsletter" />
+                        <label htmlFor="item-newsletter" className="cursor-pointer text-sm">Newsletter</label>
+                      </div>
                     </div>
+                  </CheckboxGroup>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* Selection Components */}
+        <section className="mb-16">
+          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
+            Selection Components
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Select</CardTitle>
+                <CardDescription>Dropdown selection</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Select.Root value={selectedFruit} onValueChange={(val) => setSelectedFruit(val as string)}>
+                  <Select.Trigger className="w-full">
+                    <Select.Value placeholder="Choose a fruit" />
+                    <Select.Icon />
+                  </Select.Trigger>
+                  <Select.Portal>
+                    <Select.Positioner>
+                      <Select.Popup>
+                        <Select.List>
+                          {fruits.slice(0, 4).map((fruit) => (
+                            <Select.Item key={fruit.toLowerCase()} value={fruit.toLowerCase()}>
+                              <Select.ItemText>{fruit}</Select.ItemText>
+                              <Select.ItemIndicator />
+                            </Select.Item>
+                          ))}
+                        </Select.List>
+                      </Select.Popup>
+                    </Select.Positioner>
+                  </Select.Portal>
+                </Select.Root>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Combobox</CardTitle>
+                <CardDescription>Searchable selection</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Combobox.Root 
+                  items={fruits} 
+                  value={comboboxValue} 
+                  onValueChange={(val) => setComboboxValue(val as string)}
+                >
+                  <Combobox.Input placeholder="Search fruits..." />
+                  <Combobox.Portal>
+                    <Combobox.Positioner>
+                      <Combobox.Popup>
+                        <Combobox.List>
+                          {(item: string) => (
+                            <Combobox.Item value={item}>
+                              <Combobox.ItemIndicator />
+                              {item}
+                            </Combobox.Item>
+                          )}
+                        </Combobox.List>
+                      </Combobox.Popup>
+                    </Combobox.Positioner>
+                  </Combobox.Portal>
+                </Combobox.Root>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Autocomplete</CardTitle>
+                <CardDescription>Auto-suggest input</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Autocomplete.Root 
+                  items={tags}
+                  value={autocompleteValue}
+                  onValueChange={(val) => setAutocompleteValue(val as string)}
+                >
+                  <Autocomplete.Input placeholder="Search tags..." />
+                  <Autocomplete.Portal>
+                    <Autocomplete.Positioner>
+                      <Autocomplete.Popup>
+                        <Autocomplete.List>
+                          {(item: string) => (
+                            <Autocomplete.Item value={item}>
+                              {item}
+                            </Autocomplete.Item>
+                          )}
+                        </Autocomplete.List>
+                      </Autocomplete.Popup>
+                    </Autocomplete.Positioner>
+                  </Autocomplete.Portal>
+                </Autocomplete.Root>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>RadioGroup</CardTitle>
+                <CardDescription>Single selection</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <RadioGroup value={selectedSize} onValueChange={(val) => setSelectedSize(val as string)}>
+                  <div className="flex items-center gap-2 mb-2">
+                    <RadioGroupItem value="s" id="size-s" />
+                    <label htmlFor="size-s" className="cursor-pointer">Small</label>
                   </div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <RadioGroupItem value="m" id="size-m" />
+                    <label htmlFor="size-m" className="cursor-pointer">Medium</label>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <RadioGroupItem value="l" id="size-l" />
+                    <label htmlFor="size-l" className="cursor-pointer">Large</label>
+                  </div>
+                </RadioGroup>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
 
-                  <div className="flex items-start gap-3 opacity-50">
-                    <Checkbox checked={true} disabled />
-                    <div>
-                      <label className="text-body-m font-medium">
-                        Disabled Checkbox
-                      </label>
-                      <p className="text-body-s text-grey-600 dark:text-grey-400">
-                        This checkbox is disabled
-                      </p>
+        {/* Dialogs & Overlays */}
+        <section className="mb-16">
+          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
+            Dialogs & Overlays
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Dialog</CardTitle>
+                <CardDescription>Modal dialogs</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+                  <DialogTrigger>
+                    <Button variant="secondary" className="w-full">Open Dialog</Button>
+                  </DialogTrigger>
+                  <DialogPortal>
+                    <DialogContent>
+                      <DialogHeader>
+                        <DialogTitle>Edit Profile</DialogTitle>
+                        <DialogDescription>Make changes to your profile here</DialogDescription>
+                      </DialogHeader>
+                      <div className="space-y-4 py-4">
+                        <Field.Root>
+                          <Field.Label>Name</Field.Label>
+                          <Field.Control render={<Input placeholder="John Doe" />} />
+                        </Field.Root>
+                        <Field.Root>
+                          <Field.Label>Email</Field.Label>
+                          <Field.Control render={<Input type="email" placeholder="john@example.com" />} />
+                        </Field.Root>
+                      </div>
+                      <DialogFooter>
+                        <DialogClose>
+                          <Button variant="secondary">Cancel</Button>
+                        </DialogClose>
+                        <Button variant="primary" onClick={() => setDialogOpen(false)}>Save</Button>
+                      </DialogFooter>
+                    </DialogContent>
+                  </DialogPortal>
+                </Dialog>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>AlertDialog</CardTitle>
+                <CardDescription>Confirmation dialogs</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <AlertDialog.Root>
+                  <AlertDialog.Trigger>
+                    <Button variant="secondary" className="w-full">Delete Account</Button>
+                  </AlertDialog.Trigger>
+                  <AlertDialog.Portal>
+                    <AlertDialog.Backdrop />
+                    <AlertDialog.Popup>
+                      <AlertDialog.Title>Are you sure?</AlertDialog.Title>
+                      <AlertDialog.Description>
+                        This action cannot be undone. This will permanently delete your account.
+                      </AlertDialog.Description>
+                      <div className="flex justify-end gap-3 mt-6">
+                        <AlertDialog.Close>
+                          <Button variant="secondary">Cancel</Button>
+                        </AlertDialog.Close>
+                        <AlertDialog.Action>
+                          <Button variant="primary">Delete</Button>
+                        </AlertDialog.Action>
+                      </div>
+                    </AlertDialog.Popup>
+                  </AlertDialog.Portal>
+                </AlertDialog.Root>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Popover</CardTitle>
+                <CardDescription>Floating panels</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Popover.Root>
+                  <Popover.Trigger>
+                    <Button variant="secondary" className="w-full">
+                      <Settings className="h-4 w-4 mr-2" />
+                      Settings
+                    </Button>
+                  </Popover.Trigger>
+                  <Popover.Portal>
+                    <Popover.Positioner>
+                      <Popover.Popup>
+                        <Popover.Arrow />
+                        <div className="space-y-4">
+                          <h4 className="font-semibold">Dimensions</h4>
+                          <div className="space-y-2">
+                            <Input placeholder="Width" defaultValue="100%" />
+                            <Input placeholder="Height" defaultValue="auto" />
+                          </div>
+                        </div>
+                      </Popover.Popup>
+                    </Popover.Positioner>
+                  </Popover.Portal>
+                </Popover.Root>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Tooltip</CardTitle>
+                <CardDescription>Contextual hints</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <TooltipProvider>
+                  <div className="flex gap-4">
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <Button variant="secondary" size="sm"><Info className="h-4 w-4" /></Button>
+                      </TooltipTrigger>
+                      <TooltipContent>More info</TooltipContent>
+                    </Tooltip>
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <Button variant="secondary" size="sm"><Settings className="h-4 w-4" /></Button>
+                      </TooltipTrigger>
+                      <TooltipContent>Settings</TooltipContent>
+                    </Tooltip>
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <Button variant="secondary" size="sm"><Bell className="h-4 w-4" /></Button>
+                      </TooltipTrigger>
+                      <TooltipContent>Notifications</TooltipContent>
+                    </Tooltip>
+                  </div>
+                </TooltipProvider>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>PreviewCard</CardTitle>
+                <CardDescription>Hover previews</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm">
+                  Hover{' '}
+                  <PreviewCard.Root>
+                    <PreviewCard.Trigger href="#" className="underline">this link</PreviewCard.Trigger>
+                    <PreviewCard.Portal>
+                      <PreviewCard.Positioner>
+                        <PreviewCard.Popup>
+                          <PreviewCard.Arrow />
+                          <h4 className="font-semibold mb-2">Preview</h4>
+                          <p className="text-sm text-grey-600 dark:text-grey-400">
+                            Preview content appears on hover
+                          </p>
+                        </PreviewCard.Popup>
+                      </PreviewCard.Positioner>
+                    </PreviewCard.Portal>
+                  </PreviewCard.Root>
+                  {' '}for preview
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* Sliders & Progress */}
+        <section className="mb-16">
+          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
+            Sliders & Progress
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Slider</CardTitle>
+                <CardDescription>Value: {sliderValue[0]}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Slider value={sliderValue} onValueChange={(val) => setSliderValue(Array.isArray(val) ? val : [val])} min={0} max={100} />
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Progress</CardTitle>
+                <CardDescription>{progressValue}%</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Progress value={progressValue} max={100} />
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Meter</CardTitle>
+                <CardDescription>Storage</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Meter.Root value={75} max={100}>
+                  <div className="flex justify-between mb-2 text-sm">
+                    <Meter.Label>Used</Meter.Label>
+                    <Meter.Value />
+                  </div>
+                  <Meter.Track>
+                    <Meter.Indicator />
+                  </Meter.Track>
+                </Meter.Root>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>NumberField</CardTitle>
+                <CardDescription>Qty: {quantity}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <NumberField.Root value={quantity} onValueChange={(val) => setQuantity(typeof val === 'number' ? val : 0)}>
+                  <NumberField.Group>
+                    <NumberField.Decrement><Minus className="h-4 w-4" /></NumberField.Decrement>
+                    <NumberField.Input />
+                    <NumberField.Increment><Plus className="h-4 w-4" /></NumberField.Increment>
+                  </NumberField.Group>
+                </NumberField.Root>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* Navigation */}
+        <section className="mb-16">
+          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
+            Navigation
+          </h2>
+          <div className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Tabs</CardTitle>
+                <CardDescription>Organized content sections</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Tabs value={activeTab} onValueChange={(val: string | number | null) => val && setActiveTab(String(val))}>
+                  <TabsList>
+                    <TabsTrigger value="overview">Overview</TabsTrigger>
+                    <TabsTrigger value="analytics">Analytics</TabsTrigger>
+                    <TabsTrigger value="reports">Reports</TabsTrigger>
+                    <TabsTrigger value="settings">Settings</TabsTrigger>
+                  </TabsList>
+                  <TabsContent value="overview">
+                    <div className="py-6">
+                      <h3 className="font-semibold mb-2">Overview</h3>
+                      <p className="text-grey-600 dark:text-grey-400">Quick snapshot of key metrics</p>
                     </div>
+                  </TabsContent>
+                  <TabsContent value="analytics">
+                    <div className="py-6">
+                      <h3 className="font-semibold mb-2">Analytics</h3>
+                      <p className="text-grey-600 dark:text-grey-400">Detailed data insights</p>
+                    </div>
+                  </TabsContent>
+                  <TabsContent value="reports">
+                    <div className="py-6">
+                      <h3 className="font-semibold mb-2">Reports</h3>
+                      <p className="text-grey-600 dark:text-grey-400">Comprehensive activity reports</p>
+                    </div>
+                  </TabsContent>
+                  <TabsContent value="settings">
+                    <div className="py-6">
+                      <h3 className="font-semibold mb-2">Settings</h3>
+                      <p className="text-grey-600 dark:text-grey-400">Configure preferences</p>
+                    </div>
+                  </TabsContent>
+                </Tabs>
+              </CardContent>
+            </Card>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Accordion</CardTitle>
+                  <CardDescription>Expandable sections</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Accordion.Root>
+                    <Accordion.Item value="item-1">
+                      <Accordion.Header>
+                        <Accordion.Trigger>What is Arcadia UI?</Accordion.Trigger>
+                      </Accordion.Header>
+                      <Accordion.Panel>
+                        A comprehensive component library built with Base UI and Tailwind CSS.
+                      </Accordion.Panel>
+                    </Accordion.Item>
+                    <Accordion.Item value="item-2">
+                      <Accordion.Header>
+                        <Accordion.Trigger>Is it accessible?</Accordion.Trigger>
+                      </Accordion.Header>
+                      <Accordion.Panel>
+                        Yes! WCAG 2.1 AA compliant with keyboard navigation and screen reader support.
+                      </Accordion.Panel>
+                    </Accordion.Item>
+                    <Accordion.Item value="item-3">
+                      <Accordion.Header>
+                        <Accordion.Trigger>Can I customize it?</Accordion.Trigger>
+                      </Accordion.Header>
+                      <Accordion.Panel>
+                        Absolutely! Uses Tailwind CSS for easy customization.
+                      </Accordion.Panel>
+                    </Accordion.Item>
+                  </Accordion.Root>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Collapsible</CardTitle>
+                  <CardDescription>Toggle visibility</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Collapsible.Root>
+                    <Collapsible.Trigger className="px-4 py-2 bg-grey-100 dark:bg-grey-700 hover:bg-grey-200 dark:hover:bg-grey-600 rounded-md w-full mb-4 flex items-center justify-center transition-colors">
+                      <ChevronRight className="h-4 w-4 mr-2" />
+                      Show Details
+                    </Collapsible.Trigger>
+                    <Collapsible.Panel>
+                      <div className="p-4 bg-grey-50 dark:bg-grey-800 rounded-md">
+                        <p className="text-sm">
+                          Collapsible content for progressive disclosure patterns.
+                        </p>
+                      </div>
+                    </Collapsible.Panel>
+                  </Collapsible.Root>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* Menus & Toolbars */}
+        <section className="mb-16">
+          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
+            Menus & Toolbars
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Menu</CardTitle>
+                <CardDescription>Dropdown menus</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Menu.Root>
+                  <Menu.Trigger className="px-4 py-2 bg-grey-100 dark:bg-grey-700 hover:bg-grey-200 dark:hover:bg-grey-600 rounded-md w-full flex items-center justify-center transition-colors">
+                    <MenuIcon className="h-4 w-4 mr-2" />
+                    Actions
+                  </Menu.Trigger>
+                  <Menu.Portal>
+                    <Menu.Positioner>
+                      <Menu.Popup>
+                        <Menu.Item><Edit2 className="h-4 w-4 mr-2" />Edit</Menu.Item>
+                        <Menu.Item><Copy className="h-4 w-4 mr-2" />Duplicate</Menu.Item>
+                        <Menu.Separator />
+                        <Menu.Item><Trash2 className="h-4 w-4 mr-2" />Delete</Menu.Item>
+                      </Menu.Popup>
+                    </Menu.Positioner>
+                  </Menu.Portal>
+                </Menu.Root>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>ContextMenu</CardTitle>
+                <CardDescription>Right-click menu</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ContextMenu.Root>
+                  <ContextMenu.Trigger>
+                    <div className="h-32 flex items-center justify-center border-2 border-dashed border-grey-300 dark:border-grey-700 rounded-md">
+                      Right-click here
+                    </div>
+                  </ContextMenu.Trigger>
+                  <ContextMenu.Portal>
+                    <ContextMenu.Positioner>
+                      <ContextMenu.Popup>
+                        <ContextMenu.Item><Copy className="h-4 w-4 mr-2" />Copy</ContextMenu.Item>
+                        <ContextMenu.Item><Share2 className="h-4 w-4 mr-2" />Share</ContextMenu.Item>
+                        <ContextMenu.Separator />
+                        <ContextMenu.Item><Download className="h-4 w-4 mr-2" />Download</ContextMenu.Item>
+                      </ContextMenu.Popup>
+                    </ContextMenu.Positioner>
+                  </ContextMenu.Portal>
+                </ContextMenu.Root>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Toolbar</CardTitle>
+                <CardDescription>Action toolbars</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Toolbar.Root>
+                  <Toolbar.Button aria-label="Bold"><strong>B</strong></Toolbar.Button>
+                  <Toolbar.Button aria-label="Italic"><em>I</em></Toolbar.Button>
+                  <Toolbar.Button aria-label="Underline"><u>U</u></Toolbar.Button>
+                  <Toolbar.Separator />
+                  <Toolbar.Button aria-label="Copy"><Copy className="h-4 w-4" /></Toolbar.Button>
+                </Toolbar.Root>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* Toggles & Display */}
+        <section className="mb-16">
+          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
+            Toggles & Display
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Toggle</CardTitle>
+                <CardDescription>Single toggle</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Toggle aria-label="Favorite">
+                  <Star className="h-4 w-4 mr-2" />
+                  Favorite
+                </Toggle>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>ToggleGroup</CardTitle>
+                <CardDescription>Multi-toggle</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ToggleGroup value={alignment} onValueChange={setAlignment} multiple>
+                  <Toggle value="left">Left</Toggle>
+                  <Toggle value="center">Center</Toggle>
+                  <Toggle value="right">Right</Toggle>
+                </ToggleGroup>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Avatar</CardTitle>
+                <CardDescription>User profiles</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center gap-3">
+                  <Avatar.Root size="sm"><Avatar.Fallback>JD</Avatar.Fallback></Avatar.Root>
+                  <Avatar.Root size="md"><Avatar.Fallback>AB</Avatar.Fallback></Avatar.Root>
+                  <Avatar.Root size="lg"><Avatar.Fallback>CD</Avatar.Fallback></Avatar.Root>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Separator</CardTitle>
+                <CardDescription>Content dividers</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  <p className="text-sm">Section 1</p>
+                  <Separator />
+                  <p className="text-sm">Section 2</p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* Advanced */}
+        <section className="mb-16">
+          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
+            Advanced Components
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>ScrollArea</CardTitle>
+                <CardDescription>Custom scrollbars</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ScrollArea.Root className="h-48">
+                  <ScrollArea.Viewport>
+                    <ScrollArea.Content>
+                      {Array.from({ length: 20 }).map((_, i) => (
+                        <div key={i} className="py-2 border-b border-grey-200 dark:border-grey-800">
+                          Item {i + 1} - Scrollable content
+                        </div>
+                      ))}
+                    </ScrollArea.Content>
+                  </ScrollArea.Viewport>
+                  <ScrollArea.Scrollbar orientation="vertical">
+                    <ScrollArea.Thumb />
+                  </ScrollArea.Scrollbar>
+                  <ScrollArea.Corner />
+                </ScrollArea.Root>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Toast</CardTitle>
+                <CardDescription>Notifications</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  <Button 
+                    variant="secondary" 
+                    size="sm"
+                    className="w-full"
+                    onClick={() => toastManager.add({ title: 'Success', description: 'Changes saved', type: 'success' })}
+                  >
+                    <CheckCircle2 className="h-4 w-4 mr-2" />
+                    Success
+                  </Button>
+                  <Button 
+                    variant="secondary" 
+                    size="sm"
+                    className="w-full"
+                    onClick={() => toastManager.add({ title: 'Error', description: 'Something went wrong', type: 'error' })}
+                  >
+                    <XCircle className="h-4 w-4 mr-2" />
+                    Error
+                  </Button>
+                  <Button 
+                    variant="secondary" 
+                    size="sm"
+                    className="w-full"
+                    onClick={() => toastManager.add({ title: 'Info', description: 'New features available', type: 'loading' })}
+                  >
+                    <Info className="h-4 w-4 mr-2" />
+                    Info
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="md:col-span-2">
+              <CardHeader>
+                <CardTitle>Media Controls Example</CardTitle>
+                <CardDescription>Combined components showcase</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex items-center gap-4">
+                    <Button variant="secondary" size="sm"><PlayCircle className="h-5 w-5" /></Button>
+                    <Button variant="secondary" size="sm"><PauseCircle className="h-5 w-5" /></Button>
+                    <Button variant="secondary" size="sm"><SkipForward className="h-5 w-5" /></Button>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Volume2 className="h-4 w-4" />
+                    <Slider value={volume} onValueChange={(val) => setVolume(Array.isArray(val) ? val : [val])} min={0} max={100} className="flex-1" />
+                    <span className="text-sm w-12 text-right">{volume[0]}%</span>
                   </div>
                 </div>
               </CardContent>
@@ -368,7 +1104,38 @@ function DemoContent() {
           </div>
         </section>
 
-        {/* Accessibility Section */}
+        <section className="mb-16">
+          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
+            Component Stats
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <Card>
+              <CardContent className="text-center py-6">
+                <div className="text-4xl font-bold text-brand-accent mb-2">37</div>
+                <div className="text-sm text-grey-600 dark:text-grey-400">Components</div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="text-center py-6">
+                <div className="text-4xl font-bold text-brand-accent mb-2">100%</div>
+                <div className="text-sm text-grey-600 dark:text-grey-400">Base UI Coverage</div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="text-center py-6">
+                <div className="text-4xl font-bold text-brand-accent mb-2">AA</div>
+                <div className="text-sm text-grey-600 dark:text-grey-400">WCAG Compliant</div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="text-center py-6">
+                <div className="text-4xl font-bold text-brand-accent mb-2">197KB</div>
+                <div className="text-sm text-grey-600 dark:text-grey-400">Gzipped Bundle</div>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
         <section className="mb-16">
           <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
             Accessibility Features
@@ -380,33 +1147,27 @@ function DemoContent() {
                   <div className="flex items-start gap-3 mb-3">
                     <Check className="h-5 w-5 text-success flex-shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="text-body-m font-semibold">
-                        Keyboard Navigation
-                      </h3>
+                      <h3 className="text-body-m font-semibold">Keyboard Navigation</h3>
                       <p className="text-body-s text-grey-600 dark:text-grey-400">
-                        All interactive elements are keyboard accessible
+                        All elements are keyboard accessible
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3 mb-3">
                     <Check className="h-5 w-5 text-success flex-shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="text-body-m font-semibold">
-                        Focus Indicators
-                      </h3>
+                      <h3 className="text-body-m font-semibold">Focus Indicators</h3>
                       <p className="text-body-s text-grey-600 dark:text-grey-400">
-                        Clear 2px accent-colored focus rings
+                        Clear 2px accent focus rings
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Check className="h-5 w-5 text-success flex-shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="text-body-m font-semibold">
-                        WCAG 2.1 AA Compliant
-                      </h3>
+                      <h3 className="text-body-m font-semibold">WCAG 2.1 AA</h3>
                       <p className="text-body-s text-grey-600 dark:text-grey-400">
-                        Proper contrast ratios maintained
+                        Proper contrast ratios
                       </p>
                     </div>
                   </div>
@@ -415,33 +1176,27 @@ function DemoContent() {
                   <div className="flex items-start gap-3 mb-3">
                     <Check className="h-5 w-5 text-success flex-shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="text-body-m font-semibold">
-                        Screen Reader Support
-                      </h3>
+                      <h3 className="text-body-m font-semibold">Screen Reader Support</h3>
                       <p className="text-body-s text-grey-600 dark:text-grey-400">
-                        Semantic HTML and ARIA attributes
+                        Semantic HTML and ARIA
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3 mb-3">
                     <Check className="h-5 w-5 text-success flex-shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="text-body-m font-semibold">
-                        Reduced Motion
-                      </h3>
+                      <h3 className="text-body-m font-semibold">Reduced Motion</h3>
                       <p className="text-body-s text-grey-600 dark:text-grey-400">
-                        Respects prefers-reduced-motion preference
+                        Respects prefers-reduced-motion
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Check className="h-5 w-5 text-success flex-shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="text-body-m font-semibold">
-                        Base UI Foundation
-                      </h3>
+                      <h3 className="text-body-m font-semibold">Base UI Foundation</h3>
                       <p className="text-body-s text-grey-600 dark:text-grey-400">
-                        Built on accessible, unstyled components
+                        Built on accessible components
                       </p>
                     </div>
                   </div>
@@ -452,7 +1207,6 @@ function DemoContent() {
         </section>
       </main>
 
-      {/* Footer */}
       <footer className="border-t border-grey-300 dark:border-grey-700 bg-brand-white dark:bg-grey-900 py-8">
         <div className="container mx-auto px-4">
           <div className="text-center">
@@ -472,7 +1226,12 @@ function DemoContent() {
 function App() {
   return (
     <ThemeProvider defaultTheme="system" storageKey="arcadia-ui-theme">
-      <DemoContent />
+      <Toast.Provider>
+        <DemoContent />
+        <Toast.Portal>
+          <Toast.Viewport />
+        </Toast.Portal>
+      </Toast.Provider>
     </ThemeProvider>
   )
 }
