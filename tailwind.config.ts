@@ -7,23 +7,21 @@ export default {
     extend: {
       colors: {
         // Brand colors
-        brand: {
-          white: '#FFFFFF',
-          black: '#0A0A0B',
-          accent: '#007EA7',
-        },
+        'brand-white': '#FFFFFF',
+        'brand-black': '#0A0A0B',
+        'brand-accent': '#007EA7',
+        
         // Grey scale
-        grey: {
-          100: '#F6F7F8',
-          200: '#E9EBEE',
-          300: '#D7DBE0',
-          400: '#B8BEC6',
-          500: '#9099A4',
-          600: '#6A7480',
-          700: '#4A525B',
-          800: '#2F353B',
-          900: '#171A1D',
-        },
+        'grey-100': '#F6F7F8',
+        'grey-200': '#E9EBEE',
+        'grey-300': '#D7DBE0',
+        'grey-400': '#B8BEC6',
+        'grey-500': '#9099A4',
+        'grey-600': '#6A7480',
+        'grey-700': '#4A525B',
+        'grey-800': '#2F353B',
+        'grey-900': '#171A1D',
+        
         // Signal colors
         success: '#00A870',
         warning: '#FFB400',

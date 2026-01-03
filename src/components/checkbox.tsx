@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Checkbox as BaseCheckbox } from '@base-ui-components/react/checkbox'
+import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox'
 import { Check, Minus } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -58,6 +58,7 @@ const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
         checked={checked}
         defaultChecked={defaultChecked}
         onCheckedChange={onCheckedChange}
+        indeterminate={checked === 'indeterminate'}
         disabled={disabled}
         className={cn(
           // Base styles
@@ -65,11 +66,9 @@ const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
           // Unchecked state
           'border-grey-400 bg-brand-white dark:bg-grey-900 dark:border-grey-600',
           // Checked state
-          'data-[state=checked]:border-brand-accent data-[state=checked]:bg-brand-accent data-[state=checked]:text-brand-white',
-          // Indeterminate state
-          'data-[state=indeterminate]:border-brand-accent data-[state=indeterminate]:bg-brand-accent data-[state=indeterminate]:text-brand-white',
+          'data-checked:border-brand-accent data-checked:bg-brand-accent data-checked:text-brand-white',
           // Hover state
-          'hover:border-grey-500 dark:hover:border-grey-500 data-[state=checked]:hover:bg-brand-accent/90',
+          'hover:border-grey-500 dark:hover:border-grey-500 data-checked:hover:bg-brand-accent/90',
           // Focus styles
           'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent',
           // Disabled state

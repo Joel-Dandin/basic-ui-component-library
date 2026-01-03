@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Switch as BaseSwitch } from '@base-ui-components/react/switch'
+import { Switch as BaseSwitch } from '@base-ui/react/switch'
 import { cn } from '@/lib/utils'
 
 export interface SwitchProps {
@@ -60,7 +60,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
           // Unchecked state
           'bg-grey-300 dark:bg-grey-700',
           // Checked state
-          'data-[state=checked]:bg-brand-accent',
+          'data-checked:bg-brand-accent',
           // Disabled state
           'disabled:cursor-not-allowed disabled:opacity-50',
           className
@@ -74,7 +74,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
             // Unchecked position
             'translate-x-0',
             // Checked position
-            'group-data-[state=checked]:translate-x-5'
+            'group-data-checked:translate-x-5'
           )}
         />
       </BaseSwitch.Root>
