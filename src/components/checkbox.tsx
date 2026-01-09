@@ -3,7 +3,7 @@ import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox'
 import { Check, Minus } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-export interface CheckboxProps {
+export interface CheckboxProps extends Omit<React.ComponentPropsWithoutRef<typeof BaseCheckbox.Root>, 'checked' | 'onCheckedChange'> {
   checked?: boolean | 'indeterminate'
   defaultChecked?: boolean
   onCheckedChange?: (checked: boolean | 'indeterminate') => void
