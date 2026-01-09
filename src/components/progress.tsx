@@ -21,7 +21,7 @@ import { cn } from '@/lib/utils'
  * ```
  */
 
-export interface ProgressProps {
+export interface ProgressProps extends Omit<React.ComponentPropsWithoutRef<typeof BaseProgress.Root>, 'value' | 'max'> {
   value?: number | null
   max?: number
   className?: string

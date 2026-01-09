@@ -26,7 +26,7 @@ import { cn } from '@/lib/utils'
  * ```
  */
 
-export interface RadioGroupProps {
+export interface RadioGroupProps extends Omit<React.ComponentPropsWithoutRef<typeof BaseRadioGroup>, 'onValueChange'> {
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
@@ -51,7 +51,7 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
 )
 RadioGroup.displayName = 'RadioGroup'
 
-export interface RadioGroupItemProps {
+export interface RadioGroupItemProps extends Omit<React.ComponentPropsWithoutRef<typeof BaseRadio.Root>, 'value'> {
   value: string
   id?: string
   disabled?: boolean

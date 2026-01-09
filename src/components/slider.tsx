@@ -34,7 +34,7 @@ import { cn } from '@/lib/utils'
  * ```
  */
 
-export interface SliderProps {
+export interface SliderProps extends Omit<React.ComponentPropsWithoutRef<typeof BaseSlider.Root>, 'value' | 'defaultValue' | 'onValueChange'> {
   value?: number | number[]
   defaultValue?: number | number[]
   onValueChange?: (value: number | number[]) => void

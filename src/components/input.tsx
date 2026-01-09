@@ -23,8 +23,9 @@ import { cn } from '@/lib/utils'
  */
 
 export interface InputProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
+  extends Omit<React.ComponentPropsWithoutRef<typeof BaseInput>, 'onChange'> {
   onValueChange?: (value: string) => void
+  onChange?: React.ChangeEventHandler<HTMLInputElement>
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
