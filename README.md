@@ -62,6 +62,26 @@ This creates:
 - Type declarations
 - Optimized CSS bundle
 
+## Testing
+
+Run the comprehensive test suite:
+
+```bash
+# Run tests in watch mode
+npm test
+
+# Run tests once
+npm test -- --run
+
+# Run tests with coverage
+npm run test:coverage
+
+# Run tests with UI
+npm run test:ui
+```
+
+The project includes 288+ tests covering all components with industry-standard practices. See [TESTING.md](./TESTING.md) for detailed testing documentation.
+
 ## Usage
 
 ### Basic Example
