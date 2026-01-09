@@ -122,9 +122,10 @@ const SelectValue = React.forwardRef<HTMLSpanElement, SelectValueProps>(
           'data-[placeholder]:text-grey-500 dark:data-[placeholder]:text-grey-400',
           className
         )}
+        placeholder={placeholder}
         {...props}
       >
-        {children || <span className="text-grey-500 dark:text-grey-400">{placeholder}</span>}
+        {children}
       </BaseSelect.Value>
     )
   }

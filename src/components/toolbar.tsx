@@ -40,7 +40,7 @@ const ToolbarRoot = React.forwardRef<HTMLDivElement, ToolbarRootProps>(
           'inline-flex items-center gap-1',
           'rounded-md border border-grey-300 dark:border-grey-700',
           'bg-brand-white dark:bg-grey-900',
-          'p-1',
+          'p-1.5',
           'data-[orientation=vertical]:flex-col',
           className
         )}

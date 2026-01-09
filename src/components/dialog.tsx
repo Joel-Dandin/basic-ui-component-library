@@ -49,13 +49,7 @@ const DialogTrigger = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <BaseDialog.Trigger
     ref={ref}
-    className={cn(
-      'inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-body-m font-medium transition-colors',
-      'bg-brand-accent text-brand-white hover:brightness-110',
-      'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent',
-      'disabled:pointer-events-none disabled:opacity-50',
-      className
-    )}
+    className={cn(className)}
     {...props}
   />
 ))

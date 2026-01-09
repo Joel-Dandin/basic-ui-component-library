@@ -60,7 +60,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
           // Unchecked state
           'bg-grey-300 dark:bg-grey-700',
           // Checked state
-          'data-checked:bg-brand-accent',
+          'data-[state=checked]:bg-brand-accent',
           // Disabled state
           'disabled:cursor-not-allowed disabled:opacity-50',
           className
@@ -74,7 +74,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
             // Unchecked position
             'translate-x-0',
             // Checked position
-            'group-data-checked:translate-x-5'
+            'group-data-[state=checked]:translate-x-5'
           )}
         />
       </BaseSwitch.Root>

@@ -552,8 +552,8 @@ function DemoContent() {
               </CardHeader>
               <CardContent>
                 <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-                  <DialogTrigger>
-                    <Button variant="secondary" className="w-full">Open Dialog</Button>
+                  <DialogTrigger className="inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-body-m font-medium transition-colors bg-grey-200 text-brand-black hover:bg-grey-300 dark:bg-grey-800 dark:text-brand-white dark:hover:bg-grey-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent disabled:pointer-events-none disabled:opacity-50 w-full">
+                    Open Dialog
                   </DialogTrigger>
                   <DialogPortal>
                     <DialogContent>
@@ -590,8 +590,8 @@ function DemoContent() {
               </CardHeader>
               <CardContent>
                 <AlertDialog.Root>
-                  <AlertDialog.Trigger>
-                    <Button variant="secondary" className="w-full">Delete Account</Button>
+                  <AlertDialog.Trigger className="inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-body-m font-medium transition-colors bg-grey-200 text-brand-black hover:bg-grey-300 dark:bg-grey-800 dark:text-brand-white dark:hover:bg-grey-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent disabled:pointer-events-none disabled:opacity-50 w-full">
+                    Delete Account
                   </AlertDialog.Trigger>
                   <AlertDialog.Portal>
                     <AlertDialog.Backdrop />
@@ -621,11 +621,9 @@ function DemoContent() {
               </CardHeader>
               <CardContent>
                 <Popover.Root>
-                  <Popover.Trigger>
-                    <Button variant="secondary" className="w-full">
-                      <Settings className="h-4 w-4 mr-2" />
-                      Settings
-                    </Button>
+                  <Popover.Trigger className="inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-body-m font-medium transition-colors bg-grey-200 text-brand-black hover:bg-grey-300 dark:bg-grey-800 dark:text-brand-white dark:hover:bg-grey-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent disabled:pointer-events-none disabled:opacity-50 w-full">
+                    <Settings className="h-4 w-4 mr-2" />
+                    Settings
                   </Popover.Trigger>
                   <Popover.Portal>
                     <Popover.Positioner>
@@ -654,20 +652,20 @@ function DemoContent() {
                 <TooltipProvider>
                   <div className="flex gap-4">
                     <Tooltip>
-                      <TooltipTrigger>
-                        <Button variant="secondary" size="sm"><Info className="h-4 w-4" /></Button>
+                      <TooltipTrigger className="inline-flex items-center justify-center rounded-md h-8 px-2.5 text-body-m font-medium transition-colors bg-grey-200 text-brand-black hover:bg-grey-300 dark:bg-grey-800 dark:text-brand-white dark:hover:bg-grey-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent disabled:pointer-events-none disabled:opacity-50">
+                        <Info className="h-4 w-4" />
                       </TooltipTrigger>
                       <TooltipContent>More info</TooltipContent>
                     </Tooltip>
                     <Tooltip>
-                      <TooltipTrigger>
-                        <Button variant="secondary" size="sm"><Settings className="h-4 w-4" /></Button>
+                      <TooltipTrigger className="inline-flex items-center justify-center rounded-md h-8 px-2.5 text-body-m font-medium transition-colors bg-grey-200 text-brand-black hover:bg-grey-300 dark:bg-grey-800 dark:text-brand-white dark:hover:bg-grey-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent disabled:pointer-events-none disabled:opacity-50">
+                        <Settings className="h-4 w-4" />
                       </TooltipTrigger>
                       <TooltipContent>Settings</TooltipContent>
                     </Tooltip>
                     <Tooltip>
-                      <TooltipTrigger>
-                        <Button variant="secondary" size="sm"><Bell className="h-4 w-4" /></Button>
+                      <TooltipTrigger className="inline-flex items-center justify-center rounded-md h-8 px-2.5 text-body-m font-medium transition-colors bg-grey-200 text-brand-black hover:bg-grey-300 dark:bg-grey-800 dark:text-brand-white dark:hover:bg-grey-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent disabled:pointer-events-none disabled:opacity-50">
+                        <Bell className="h-4 w-4" />
                       </TooltipTrigger>
                       <TooltipContent>Notifications</TooltipContent>
                     </Tooltip>

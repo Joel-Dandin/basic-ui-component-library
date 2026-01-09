@@ -60,14 +60,7 @@ const AlertDialogTrigger = React.forwardRef<HTMLButtonElement, AlertDialogTrigge
     return (
       <BaseAlertDialog.Trigger
         ref={ref}
-        className={cn(
-          'inline-flex items-center justify-center',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2',
-          'dark:focus-visible:ring-offset-grey-900',
-          'disabled:opacity-50 disabled:cursor-not-allowed',
-          'transition-colors duration-150',
-          className
-        )}
+        className={cn(className)}
         {...props}
       />
     )
@@ -115,7 +108,7 @@ const AlertDialogViewport = React.forwardRef<HTMLDivElement, AlertDialogViewport
       <BaseAlertDialog.Viewport
         ref={ref}
         className={cn(
-          'fixed inset-0 z-50 flex items-center justify-center p-4',
+          'fixed inset-0 z-[60] flex items-center justify-center p-4',
           className
         )}
         {...props}
