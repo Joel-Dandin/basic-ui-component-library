@@ -1,16 +1,16 @@
 /**
  * Toolbar Component
- * 
+ *
  * A container for grouping a set of buttons and controls, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Keyboard navigation (Arrow keys, Home, End, Tab)
  * - Horizontal or vertical orientation
  * - Integration with other components (Menu, Popover, etc.)
  * - WCAG 2.1 AA compliant
  * - Proper ARIA attributes
- * 
+ *
  * @example
  * ```tsx
  * <Toolbar.Root>
@@ -22,8 +22,8 @@
  * ```
  */
 
-import * as React from 'react'
 import { Toolbar as BaseToolbar } from '@base-ui/react/toolbar'
+import * as React from 'react'
 import { cn } from '../lib/utils'
 
 // Root
@@ -161,7 +161,9 @@ const ToolbarGroup = React.forwardRef<HTMLDivElement, ToolbarGroupProps>(
 ToolbarGroup.displayName = 'Toolbar.Group'
 
 // Separator
-interface ToolbarSeparatorProps extends React.ComponentPropsWithoutRef<typeof BaseToolbar.Separator> {
+interface ToolbarSeparatorProps extends React.ComponentPropsWithoutRef<
+  typeof BaseToolbar.Separator
+> {
   className?: string
 }
 

@@ -1,16 +1,16 @@
 /**
  * ScrollArea Component
- * 
+ *
  * A native scroll container with custom scrollbars, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Custom styled scrollbars
  * - Horizontal and vertical scrolling
  * - Scroll indicators
  * - Overflow detection
  * - WCAG 2.1 AA compliant
- * 
+ *
  * @example
  * ```tsx
  * <ScrollArea.Root>
@@ -27,8 +27,8 @@
  * ```
  */
 
-import * as React from 'react'
 import { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area'
+import * as React from 'react'
 import { cn } from '../lib/utils'
 
 // Root
@@ -51,7 +51,9 @@ const ScrollAreaRoot = React.forwardRef<HTMLDivElement, ScrollAreaRootProps>(
 ScrollAreaRoot.displayName = 'ScrollArea.Root'
 
 // Viewport
-interface ScrollAreaViewportProps extends React.ComponentPropsWithoutRef<typeof BaseScrollArea.Viewport> {
+interface ScrollAreaViewportProps extends React.ComponentPropsWithoutRef<
+  typeof BaseScrollArea.Viewport
+> {
   className?: string
 }
 
@@ -70,26 +72,24 @@ const ScrollAreaViewport = React.forwardRef<HTMLDivElement, ScrollAreaViewportPr
 ScrollAreaViewport.displayName = 'ScrollArea.Viewport'
 
 // Content
-interface ScrollAreaContentProps extends React.ComponentPropsWithoutRef<typeof BaseScrollArea.Content> {
+interface ScrollAreaContentProps extends React.ComponentPropsWithoutRef<
+  typeof BaseScrollArea.Content
+> {
   className?: string
 }
 
 const ScrollAreaContent = React.forwardRef<HTMLDivElement, ScrollAreaContentProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseScrollArea.Content
-        ref={ref}
-        className={cn('min-w-full', className)}
-        {...props}
-      />
-    )
+    return <BaseScrollArea.Content ref={ref} className={cn('min-w-full', className)} {...props} />
   }
 )
 
 ScrollAreaContent.displayName = 'ScrollArea.Content'
 
 // Scrollbar
-interface ScrollAreaScrollbarProps extends React.ComponentPropsWithoutRef<typeof BaseScrollArea.Scrollbar> {
+interface ScrollAreaScrollbarProps extends React.ComponentPropsWithoutRef<
+  typeof BaseScrollArea.Scrollbar
+> {
   className?: string
 }
 
@@ -140,7 +140,9 @@ const ScrollAreaThumb = React.forwardRef<HTMLDivElement, ScrollAreaThumbProps>(
 ScrollAreaThumb.displayName = 'ScrollArea.Thumb'
 
 // Corner
-interface ScrollAreaCornerProps extends React.ComponentPropsWithoutRef<typeof BaseScrollArea.Corner> {
+interface ScrollAreaCornerProps extends React.ComponentPropsWithoutRef<
+  typeof BaseScrollArea.Corner
+> {
   className?: string
 }
 

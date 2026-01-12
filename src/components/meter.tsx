@@ -1,16 +1,16 @@
 /**
  * Meter Component
- * 
+ *
  * A graphical display of a numeric value within a range, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Visual indicator with track
  * - Formatted value display
  * - Min/max range support
  * - Locale-aware number formatting
  * - WCAG 2.1 AA compliant
- * 
+ *
  * @example
  * ```tsx
  * <Meter.Root value={75} min={0} max={100}>
@@ -23,8 +23,8 @@
  * ```
  */
 
-import * as React from 'react'
 import { Meter as BaseMeter } from '@base-ui/react/meter'
+import * as React from 'react'
 import { cn } from '../lib/utils'
 
 // Root
@@ -34,13 +34,7 @@ interface MeterRootProps extends React.ComponentPropsWithoutRef<typeof BaseMeter
 
 const MeterRoot = React.forwardRef<HTMLDivElement, MeterRootProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseMeter.Root
-        ref={ref}
-        className={cn('w-full', className)}
-        {...props}
-      />
-    )
+    return <BaseMeter.Root ref={ref} className={cn('w-full', className)} {...props} />
   }
 )
 
@@ -102,10 +96,7 @@ const MeterIndicator = React.forwardRef<HTMLDivElement, MeterIndicatorProps>(
     return (
       <BaseMeter.Indicator
         ref={ref}
-        className={cn(
-          'h-full bg-brand-accent transition-all duration-300',
-          className
-        )}
+        className={cn('h-full bg-brand-accent transition-all duration-300', className)}
         style={{
           width: 'calc(var(--meter-value) / var(--meter-max) * 100%)',
         }}
@@ -127,10 +118,7 @@ const MeterValue = React.forwardRef<HTMLSpanElement, MeterValueProps>(
     return (
       <BaseMeter.Value
         ref={ref}
-        className={cn(
-          'mt-1 block text-xs text-grey-600 dark:text-grey-400',
-          className
-        )}
+        className={cn('mt-1 block text-xs text-grey-600 dark:text-grey-400', className)}
         {...props}
       />
     )

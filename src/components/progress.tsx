@@ -1,27 +1,30 @@
-import * as React from 'react'
 import { Progress as BaseProgress } from '@base-ui/react/progress'
+import * as React from 'react'
 import { cn } from '@/lib/utils'
 
 /**
  * Progress component built with Base UI for accessibility
  * Implements Arcadia design system progress indicators
- * 
+ *
  * Features:
  * - Screen reader support with aria-valuenow
  * - Determinate and indeterminate states
  * - Smooth animations
- * 
+ *
  * @example
  * ```tsx
  * // Determinate progress
  * <Progress value={60} max={100} />
- * 
+ *
  * // Indeterminate progress
  * <Progress value={null} />
  * ```
  */
 
-export interface ProgressProps extends Omit<React.ComponentPropsWithoutRef<typeof BaseProgress.Root>, 'value' | 'max'> {
+export interface ProgressProps extends Omit<
+  React.ComponentPropsWithoutRef<typeof BaseProgress.Root>,
+  'value' | 'max'
+> {
   value?: number | null
   max?: number
   className?: string

@@ -4,21 +4,21 @@
 
 /* Custom CSS variables for theme support */
 :root {
-  --color-background: #FFFFFF;
-  --color-foreground: #0A0A0B;
-  --color-muted: #F6F7F8;
-  --color-muted-foreground: #6A7480;
-  --color-accent: #007EA7;
-  --color-border: #E9EBEE;
+  --color-background: #ffffff;
+  --color-foreground: #0a0a0b;
+  --color-muted: #f6f7f8;
+  --color-muted-foreground: #6a7480;
+  --color-accent: #007ea7;
+  --color-border: #e9ebee;
 }
 
 .dark {
-  --color-background: #0A0A0B;
-  --color-foreground: #FFFFFF;
-  --color-muted: #2F353B;
-  --color-muted-foreground: #9099A4;
-  --color-accent: #007EA7;
-  --color-border: #4A525B;
+  --color-background: #0a0a0b;
+  --color-foreground: #ffffff;
+  --color-muted: #2f353b;
+  --color-muted-foreground: #9099a4;
+  --color-accent: #007ea7;
+  --color-border: #4a525b;
 }
 
 /* Base styles following Arcadia design principles */

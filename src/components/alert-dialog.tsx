@@ -1,9 +1,9 @@
 /**
  * AlertDialog Component
- * 
+ *
  * A dialog that requires a user response to proceed, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Controlled and uncontrolled modes
  * - Focus trapping and restoration
@@ -12,7 +12,7 @@
  * - WCAG 2.1 AA compliant
  * - Modal overlay with backdrop
  * - Action and cancel buttons
- * 
+ *
  * @example
  * ```tsx
  * <AlertDialog.Root>
@@ -36,10 +36,10 @@
  * ```
  */
 
-import * as React from 'react'
 import { AlertDialog as BaseAlertDialog } from '@base-ui/react/alert-dialog'
-import { cn } from '../lib/utils'
 import { X } from 'lucide-react'
+import * as React from 'react'
+import { cn } from '../lib/utils'
 
 // Root
 interface AlertDialogRootProps extends BaseAlertDialog.Root.Props {}
@@ -51,19 +51,15 @@ const AlertDialogRoot: React.FC<AlertDialogRootProps> = (props) => {
 AlertDialogRoot.displayName = 'AlertDialog.Root'
 
 // Trigger
-interface AlertDialogTriggerProps extends React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Trigger> {
+interface AlertDialogTriggerProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAlertDialog.Trigger
+> {
   className?: string
 }
 
 const AlertDialogTrigger = React.forwardRef<HTMLButtonElement, AlertDialogTriggerProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseAlertDialog.Trigger
-        ref={ref}
-        className={cn(className)}
-        {...props}
-      />
-    )
+    return <BaseAlertDialog.Trigger ref={ref} className={cn(className)} {...props} />
   }
 )
 
@@ -74,7 +70,9 @@ const AlertDialogPortal = BaseAlertDialog.Portal
 AlertDialogPortal.displayName = 'AlertDialog.Portal'
 
 // Backdrop
-interface AlertDialogBackdropProps extends React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Backdrop> {
+interface AlertDialogBackdropProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAlertDialog.Backdrop
+> {
   className?: string
 }
 
@@ -98,7 +96,9 @@ const AlertDialogBackdrop = React.forwardRef<HTMLDivElement, AlertDialogBackdrop
 AlertDialogBackdrop.displayName = 'AlertDialog.Backdrop'
 
 // Viewport
-interface AlertDialogViewportProps extends React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Viewport> {
+interface AlertDialogViewportProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAlertDialog.Viewport
+> {
   className?: string
 }
 
@@ -107,10 +107,7 @@ const AlertDialogViewport = React.forwardRef<HTMLDivElement, AlertDialogViewport
     return (
       <BaseAlertDialog.Viewport
         ref={ref}
-        className={cn(
-          'fixed inset-0 z-[60] flex items-center justify-center p-4',
-          className
-        )}
+        className={cn('fixed inset-0 z-[60] flex items-center justify-center p-4', className)}
         {...props}
       />
     )
@@ -120,7 +117,9 @@ const AlertDialogViewport = React.forwardRef<HTMLDivElement, AlertDialogViewport
 AlertDialogViewport.displayName = 'AlertDialog.Viewport'
 
 // Popup
-interface AlertDialogPopupProps extends React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Popup> {
+interface AlertDialogPopupProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAlertDialog.Popup
+> {
   className?: string
 }
 
@@ -135,12 +134,12 @@ const AlertDialogPopup = React.forwardRef<HTMLDivElement, AlertDialogPopupProps>
           'bg-brand-white dark:bg-grey-900',
           'border border-grey-300 dark:border-grey-700',
           'p-6',
-          
+
           // Animation states
           'data-[starting-style]:opacity-0 data-[starting-style]:scale-95',
           'data-[ending-style]:opacity-0 data-[ending-style]:scale-95',
           'transition-all duration-200',
-          
+
           className
         )}
         {...props}
@@ -152,7 +151,9 @@ const AlertDialogPopup = React.forwardRef<HTMLDivElement, AlertDialogPopupProps>
 AlertDialogPopup.displayName = 'AlertDialog.Popup'
 
 // Title
-interface AlertDialogTitleProps extends React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Title> {
+interface AlertDialogTitleProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAlertDialog.Title
+> {
   className?: string
 }
 
@@ -161,11 +162,7 @@ const AlertDialogTitle = React.forwardRef<HTMLHeadingElement, AlertDialogTitlePr
     return (
       <BaseAlertDialog.Title
         ref={ref}
-        className={cn(
-          'text-xl font-semibold text-grey-900 dark:text-grey-100',
-          'mb-2',
-          className
-        )}
+        className={cn('text-xl font-semibold text-grey-900 dark:text-grey-100', 'mb-2', className)}
         {...props}
       />
     )
@@ -175,7 +172,9 @@ const AlertDialogTitle = React.forwardRef<HTMLHeadingElement, AlertDialogTitlePr
 AlertDialogTitle.displayName = 'AlertDialog.Title'
 
 // Description
-interface AlertDialogDescriptionProps extends React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Description> {
+interface AlertDialogDescriptionProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAlertDialog.Description
+> {
   className?: string
 }
 
@@ -184,11 +183,7 @@ const AlertDialogDescription = React.forwardRef<HTMLParagraphElement, AlertDialo
     return (
       <BaseAlertDialog.Description
         ref={ref}
-        className={cn(
-          'text-sm text-grey-700 dark:text-grey-300',
-          'mb-6',
-          className
-        )}
+        className={cn('text-sm text-grey-700 dark:text-grey-300', 'mb-6', className)}
         {...props}
       />
     )
@@ -198,7 +193,9 @@ const AlertDialogDescription = React.forwardRef<HTMLParagraphElement, AlertDialo
 AlertDialogDescription.displayName = 'AlertDialog.Description'
 
 // Close
-interface AlertDialogCloseProps extends React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Close> {
+interface AlertDialogCloseProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAlertDialog.Close
+> {
   className?: string
   variant?: 'default' | 'outline'
 }
@@ -233,7 +230,9 @@ const AlertDialogClose = React.forwardRef<HTMLButtonElement, AlertDialogClosePro
 AlertDialogClose.displayName = 'AlertDialog.Close'
 
 // Close Button (Icon only close button for top-right corner)
-interface AlertDialogCloseButtonProps extends React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Close> {
+interface AlertDialogCloseButtonProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAlertDialog.Close
+> {
   className?: string
 }
 

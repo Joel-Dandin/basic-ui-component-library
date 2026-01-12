@@ -8,9 +8,7 @@ interface ThemeContextValue {
   resolvedTheme: 'light' | 'dark'
 }
 
-const ThemeContext = React.createContext<ThemeContextValue | undefined>(
-  undefined
-)
+const ThemeContext = React.createContext<ThemeContextValue | undefined>(undefined)
 
 interface ThemeProviderProps {
   children: React.ReactNode
@@ -21,12 +19,12 @@ interface ThemeProviderProps {
 /**
  * Theme Provider for managing light/dark mode
  * Follows Arcadia design system principles
- * 
+ *
  * Features:
  * - Persists theme preference to localStorage
  * - Respects system preference
  * - Smooth theme transitions
- * 
+ *
  * @example
  * ```tsx
  * <ThemeProvider defaultTheme="system" storageKey="arcadia-ui-theme">
@@ -43,9 +41,7 @@ export function ThemeProvider({
     () => (localStorage.getItem(storageKey) as Theme) || defaultTheme
   )
 
-  const [resolvedTheme, setResolvedTheme] = React.useState<'light' | 'dark'>(
-    'light'
-  )
+  const [resolvedTheme, setResolvedTheme] = React.useState<'light' | 'dark'>('light')
 
   React.useEffect(() => {
     const root = window.document.documentElement
@@ -53,8 +49,7 @@ export function ThemeProvider({
     root.classList.remove('light', 'dark')
 
     if (theme === 'system') {
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
-        .matches
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches
         ? 'dark'
         : 'light'
 
@@ -99,11 +94,11 @@ export function ThemeProvider({
 
 /**
  * Hook to access theme context
- * 
+ *
  * @example
  * ```tsx
  * const { theme, setTheme, resolvedTheme } = useTheme()
- * 
+ *
  * <Button onClick={() => setTheme('dark')}>
  *   Dark Mode
  * </Button>

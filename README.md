@@ -49,6 +49,24 @@ npm run dev
 
 This will start Vite dev server at `http://localhost:5173` with a comprehensive demo showcasing all components.
 
+### Code Quality
+
+This project uses industry-standard tools for code quality:
+
+```bash
+# Run all quality checks (type-check + lint + format)
+npm run quality
+
+# Individual checks
+npm run type-check  # TypeScript type checking
+npm run lint        # ESLint code analysis
+npm run lint:fix    # Auto-fix linting issues
+npm run format      # Format code with Prettier
+npm run format:check # Check formatting
+```
+
+See [CODE_QUALITY.md](./CODE_QUALITY.md) for detailed documentation on our linting, formatting, and code standards.
+
 ## Build
 
 Build the library for production:

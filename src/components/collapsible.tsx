@@ -1,16 +1,16 @@
 /**
  * Collapsible Component
- * 
+ *
  * A collapsible panel controlled by a trigger button, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Controlled and uncontrolled modes
  * - Keyboard navigation (Space, Enter to toggle)
  * - Smooth expand/collapse animations
  * - WCAG 2.1 AA compliant
  * - Proper ARIA attributes
- * 
+ *
  * @example
  * ```tsx
  * <Collapsible.Root>
@@ -22,8 +22,8 @@
  * ```
  */
 
-import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
+import * as React from 'react'
 import { cn } from '../lib/utils'
 
 // Root
@@ -33,20 +33,16 @@ interface CollapsibleRootProps extends React.ComponentPropsWithoutRef<typeof Bas
 
 const CollapsibleRoot = React.forwardRef<HTMLDivElement, CollapsibleRootProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseCollapsible.Root
-        ref={ref}
-        className={cn('w-full', className)}
-        {...props}
-      />
-    )
+    return <BaseCollapsible.Root ref={ref} className={cn('w-full', className)} {...props} />
   }
 )
 
 CollapsibleRoot.displayName = 'Collapsible.Root'
 
 // Trigger
-interface CollapsibleTriggerProps extends React.ComponentPropsWithoutRef<typeof BaseCollapsible.Trigger> {
+interface CollapsibleTriggerProps extends React.ComponentPropsWithoutRef<
+  typeof BaseCollapsible.Trigger
+> {
   className?: string
 }
 
@@ -76,7 +72,9 @@ const CollapsibleTrigger = React.forwardRef<HTMLButtonElement, CollapsibleTrigge
 CollapsibleTrigger.displayName = 'Collapsible.Trigger'
 
 // Panel
-interface CollapsiblePanelProps extends React.ComponentPropsWithoutRef<typeof BaseCollapsible.Panel> {
+interface CollapsiblePanelProps extends React.ComponentPropsWithoutRef<
+  typeof BaseCollapsible.Panel
+> {
   className?: string
 }
 
@@ -88,12 +86,12 @@ const CollapsiblePanel = React.forwardRef<HTMLDivElement, CollapsiblePanelProps>
         className={cn(
           'overflow-hidden',
           'text-sm text-grey-700 dark:text-grey-300',
-          
+
           // Animation states
           'data-[starting-style]:h-0 data-[ending-style]:h-0',
           'data-[open]:h-[var(--collapsible-panel-height)]',
           'transition-[height] duration-200 ease-out',
-          
+
           className
         )}
         {...props}
@@ -111,8 +109,4 @@ export const Collapsible = {
   Panel: CollapsiblePanel,
 }
 
-export type {
-  CollapsibleRootProps,
-  CollapsibleTriggerProps,
-  CollapsiblePanelProps,
-}
+export type { CollapsibleRootProps, CollapsibleTriggerProps, CollapsiblePanelProps }

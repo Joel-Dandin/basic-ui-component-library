@@ -1,15 +1,15 @@
 /**
  * Fieldset Component
- * 
+ *
  * A native fieldset element with an easily stylable legend, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Native fieldset semantics
  * - Styled legend
  * - Proper accessibility
  * - WCAG 2.1 AA compliant
- * 
+ *
  * @example
  * ```tsx
  * <Fieldset.Root>
@@ -22,8 +22,8 @@
  * ```
  */
 
-import * as React from 'react'
 import { Fieldset as BaseFieldset } from '@base-ui/react/fieldset'
+import * as React from 'react'
 import { cn } from '../lib/utils'
 
 // Root
@@ -36,11 +36,7 @@ const FieldsetRoot = React.forwardRef<HTMLFieldSetElement, FieldsetRootProps>(
     return (
       <BaseFieldset.Root
         ref={ref}
-        className={cn(
-          'rounded-lg border border-grey-300 dark:border-grey-700',
-          'p-4',
-          className
-        )}
+        className={cn('rounded-lg border border-grey-300 dark:border-grey-700', 'p-4', className)}
         {...props}
       />
     )

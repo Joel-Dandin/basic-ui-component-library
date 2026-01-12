@@ -1,16 +1,16 @@
 /**
  * CheckboxGroup Component
- * 
+ *
  * Provides shared state to a series of checkboxes, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Controlled and uncontrolled modes
  * - Parent checkbox support
  * - Nested groups
  * - WCAG 2.1 AA compliant
  * - Proper ARIA attributes
- * 
+ *
  * @example
  * ```tsx
  * <CheckboxGroup value={values} onValueChange={setValues}>
@@ -26,12 +26,14 @@
  * ```
  */
 
-import * as React from 'react'
 import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-group'
+import * as React from 'react'
 import { cn } from '../lib/utils'
 
-export interface CheckboxGroupProps
-  extends Omit<React.ComponentPropsWithoutRef<typeof BaseCheckboxGroup>, 'onValueChange'> {
+export interface CheckboxGroupProps extends Omit<
+  React.ComponentPropsWithoutRef<typeof BaseCheckboxGroup>,
+  'onValueChange'
+> {
   className?: string
   onValueChange?: (value: string[]) => void
 }

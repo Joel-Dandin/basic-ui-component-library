@@ -1,16 +1,16 @@
 /**
  * ToggleGroup Component
- * 
+ *
  * Provides shared state to a series of toggle buttons, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Single or multiple selection
  * - Keyboard navigation (Arrow keys)
  * - Horizontal or vertical orientation
  * - WCAG 2.1 AA compliant
  * - Proper ARIA attributes
- * 
+ *
  * @example
  * ```tsx
  * <ToggleGroup value={alignment} onValueChange={setAlignment}>
@@ -21,12 +21,14 @@
  * ```
  */
 
-import * as React from 'react'
 import { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group'
+import * as React from 'react'
 import { cn } from '../lib/utils'
 
-export interface ToggleGroupProps
-  extends Omit<React.ComponentPropsWithoutRef<typeof BaseToggleGroup>, 'onValueChange'> {
+export interface ToggleGroupProps extends Omit<
+  React.ComponentPropsWithoutRef<typeof BaseToggleGroup>,
+  'onValueChange'
+> {
   className?: string
   onValueChange?: (value: any[]) => void
 }

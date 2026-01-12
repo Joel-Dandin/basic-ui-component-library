@@ -1,9 +1,9 @@
 /**
  * ContextMenu Component
- * 
+ *
  * A menu that appears at the pointer on right click or long press, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Right-click activation
  * - Long press support (touch)
@@ -11,7 +11,7 @@
  * - Radio and checkbox items
  * - Keyboard navigation
  * - WCAG 2.1 AA compliant
- * 
+ *
  * @example
  * ```tsx
  * <ContextMenu.Root>
@@ -30,35 +30,33 @@
  * ```
  */
 
-import * as React from 'react'
 import { ContextMenu as BaseContextMenu } from '@base-ui/react/context-menu'
 import { Check, Circle, ChevronRight } from 'lucide-react'
+import * as React from 'react'
 import { cn } from '../lib/utils'
 
 // Root
-interface ContextMenuRootProps extends React.ComponentPropsWithoutRef<typeof BaseContextMenu.Root> {}
+interface ContextMenuRootProps extends React.ComponentPropsWithoutRef<
+  typeof BaseContextMenu.Root
+> {}
 
-const ContextMenuRoot = React.forwardRef<HTMLDivElement, ContextMenuRootProps>(
-  (props, _ref) => {
-    return <BaseContextMenu.Root {...props} />
-  }
-)
+const ContextMenuRoot = React.forwardRef<HTMLDivElement, ContextMenuRootProps>((props, _ref) => {
+  return <BaseContextMenu.Root {...props} />
+})
 
 ContextMenuRoot.displayName = 'ContextMenu.Root'
 
 // Trigger
-interface ContextMenuTriggerProps extends React.ComponentPropsWithoutRef<typeof BaseContextMenu.Trigger> {
+interface ContextMenuTriggerProps extends React.ComponentPropsWithoutRef<
+  typeof BaseContextMenu.Trigger
+> {
   className?: string
 }
 
 const ContextMenuTrigger = React.forwardRef<HTMLDivElement, ContextMenuTriggerProps>(
   ({ className, ...props }, ref) => {
     return (
-      <BaseContextMenu.Trigger
-        ref={ref}
-        className={cn('cursor-default', className)}
-        {...props}
-      />
+      <BaseContextMenu.Trigger ref={ref} className={cn('cursor-default', className)} {...props} />
     )
   }
 )
@@ -66,7 +64,9 @@ const ContextMenuTrigger = React.forwardRef<HTMLDivElement, ContextMenuTriggerPr
 ContextMenuTrigger.displayName = 'ContextMenu.Trigger'
 
 // Portal
-interface ContextMenuPortalProps extends React.ComponentPropsWithoutRef<typeof BaseContextMenu.Portal> {}
+interface ContextMenuPortalProps extends React.ComponentPropsWithoutRef<
+  typeof BaseContextMenu.Portal
+> {}
 
 const ContextMenuPortal = React.forwardRef<HTMLDivElement, ContextMenuPortalProps>(
   (props, _ref) => {
@@ -77,7 +77,9 @@ const ContextMenuPortal = React.forwardRef<HTMLDivElement, ContextMenuPortalProp
 ContextMenuPortal.displayName = 'ContextMenu.Portal'
 
 // Backdrop
-interface ContextMenuBackdropProps extends React.ComponentPropsWithoutRef<typeof BaseContextMenu.Backdrop> {
+interface ContextMenuBackdropProps extends React.ComponentPropsWithoutRef<
+  typeof BaseContextMenu.Backdrop
+> {
   className?: string
 }
 
@@ -96,26 +98,24 @@ const ContextMenuBackdrop = React.forwardRef<HTMLDivElement, ContextMenuBackdrop
 ContextMenuBackdrop.displayName = 'ContextMenu.Backdrop'
 
 // Positioner
-interface ContextMenuPositionerProps extends React.ComponentPropsWithoutRef<typeof BaseContextMenu.Positioner> {
+interface ContextMenuPositionerProps extends React.ComponentPropsWithoutRef<
+  typeof BaseContextMenu.Positioner
+> {
   className?: string
 }
 
 const ContextMenuPositioner = React.forwardRef<HTMLDivElement, ContextMenuPositionerProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseContextMenu.Positioner
-        ref={ref}
-        className={cn('z-50', className)}
-        {...props}
-      />
-    )
+    return <BaseContextMenu.Positioner ref={ref} className={cn('z-50', className)} {...props} />
   }
 )
 
 ContextMenuPositioner.displayName = 'ContextMenu.Positioner'
 
 // Popup
-interface ContextMenuPopupProps extends React.ComponentPropsWithoutRef<typeof BaseContextMenu.Popup> {
+interface ContextMenuPopupProps extends React.ComponentPropsWithoutRef<
+  typeof BaseContextMenu.Popup
+> {
   className?: string
 }
 
@@ -142,7 +142,9 @@ const ContextMenuPopup = React.forwardRef<HTMLDivElement, ContextMenuPopupProps>
 ContextMenuPopup.displayName = 'ContextMenu.Popup'
 
 // Arrow
-interface ContextMenuArrowProps extends React.ComponentPropsWithoutRef<typeof BaseContextMenu.Arrow> {
+interface ContextMenuArrowProps extends React.ComponentPropsWithoutRef<
+  typeof BaseContextMenu.Arrow
+> {
   className?: string
 }
 
@@ -194,7 +196,9 @@ const ContextMenuItem = React.forwardRef<HTMLDivElement, ContextMenuItemProps>(
 ContextMenuItem.displayName = 'ContextMenu.Item'
 
 // SubmenuRoot
-interface ContextMenuSubmenuRootProps extends React.ComponentPropsWithoutRef<typeof BaseContextMenu.SubmenuRoot> {}
+interface ContextMenuSubmenuRootProps extends React.ComponentPropsWithoutRef<
+  typeof BaseContextMenu.SubmenuRoot
+> {}
 
 const ContextMenuSubmenuRoot = React.forwardRef<HTMLDivElement, ContextMenuSubmenuRootProps>(
   (props, _ref) => {
@@ -205,7 +209,9 @@ const ContextMenuSubmenuRoot = React.forwardRef<HTMLDivElement, ContextMenuSubme
 ContextMenuSubmenuRoot.displayName = 'ContextMenu.SubmenuRoot'
 
 // SubmenuTrigger
-interface ContextMenuSubmenuTriggerProps extends React.ComponentPropsWithoutRef<typeof BaseContextMenu.SubmenuTrigger> {
+interface ContextMenuSubmenuTriggerProps extends React.ComponentPropsWithoutRef<
+  typeof BaseContextMenu.SubmenuTrigger
+> {
   className?: string
   inset?: boolean
 }
@@ -238,26 +244,24 @@ const ContextMenuSubmenuTrigger = React.forwardRef<HTMLDivElement, ContextMenuSu
 ContextMenuSubmenuTrigger.displayName = 'ContextMenu.SubmenuTrigger'
 
 // Group
-interface ContextMenuGroupProps extends React.ComponentPropsWithoutRef<typeof BaseContextMenu.Group> {
+interface ContextMenuGroupProps extends React.ComponentPropsWithoutRef<
+  typeof BaseContextMenu.Group
+> {
   className?: string
 }
 
 const ContextMenuGroup = React.forwardRef<HTMLDivElement, ContextMenuGroupProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseContextMenu.Group
-        ref={ref}
-        className={cn('py-1', className)}
-        {...props}
-      />
-    )
+    return <BaseContextMenu.Group ref={ref} className={cn('py-1', className)} {...props} />
   }
 )
 
 ContextMenuGroup.displayName = 'ContextMenu.Group'
 
 // GroupLabel
-interface ContextMenuGroupLabelProps extends React.ComponentPropsWithoutRef<typeof BaseContextMenu.GroupLabel> {
+interface ContextMenuGroupLabelProps extends React.ComponentPropsWithoutRef<
+  typeof BaseContextMenu.GroupLabel
+> {
   className?: string
   inset?: boolean
 }
@@ -282,26 +286,24 @@ const ContextMenuGroupLabel = React.forwardRef<HTMLDivElement, ContextMenuGroupL
 ContextMenuGroupLabel.displayName = 'ContextMenu.GroupLabel'
 
 // RadioGroup
-interface ContextMenuRadioGroupProps extends React.ComponentPropsWithoutRef<typeof BaseContextMenu.RadioGroup> {
+interface ContextMenuRadioGroupProps extends React.ComponentPropsWithoutRef<
+  typeof BaseContextMenu.RadioGroup
+> {
   className?: string
 }
 
 const ContextMenuRadioGroup = React.forwardRef<HTMLDivElement, ContextMenuRadioGroupProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseContextMenu.RadioGroup
-        ref={ref}
-        className={cn('py-1', className)}
-        {...props}
-      />
-    )
+    return <BaseContextMenu.RadioGroup ref={ref} className={cn('py-1', className)} {...props} />
   }
 )
 
 ContextMenuRadioGroup.displayName = 'ContextMenu.RadioGroup'
 
 // RadioItem
-interface ContextMenuRadioItemProps extends React.ComponentPropsWithoutRef<typeof BaseContextMenu.RadioItem> {
+interface ContextMenuRadioItemProps extends React.ComponentPropsWithoutRef<
+  typeof BaseContextMenu.RadioItem
+> {
   className?: string
 }
 
@@ -335,7 +337,9 @@ const ContextMenuRadioItem = React.forwardRef<HTMLDivElement, ContextMenuRadioIt
 ContextMenuRadioItem.displayName = 'ContextMenu.RadioItem'
 
 // CheckboxItem
-interface ContextMenuCheckboxItemProps extends React.ComponentPropsWithoutRef<typeof BaseContextMenu.CheckboxItem> {
+interface ContextMenuCheckboxItemProps extends React.ComponentPropsWithoutRef<
+  typeof BaseContextMenu.CheckboxItem
+> {
   className?: string
 }
 
@@ -369,7 +373,9 @@ const ContextMenuCheckboxItem = React.forwardRef<HTMLDivElement, ContextMenuChec
 ContextMenuCheckboxItem.displayName = 'ContextMenu.CheckboxItem'
 
 // Separator
-interface ContextMenuSeparatorProps extends React.ComponentPropsWithoutRef<typeof BaseContextMenu.Separator> {
+interface ContextMenuSeparatorProps extends React.ComponentPropsWithoutRef<
+  typeof BaseContextMenu.Separator
+> {
   className?: string
 }
 
@@ -378,10 +384,7 @@ const ContextMenuSeparator = React.forwardRef<HTMLDivElement, ContextMenuSeparat
     return (
       <BaseContextMenu.Separator
         ref={ref}
-        className={cn(
-          '-mx-1 my-1 h-px bg-grey-200 dark:bg-grey-800',
-          className
-        )}
+        className={cn('-mx-1 my-1 h-px bg-grey-200 dark:bg-grey-800', className)}
         {...props}
       />
     )

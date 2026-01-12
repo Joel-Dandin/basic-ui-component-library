@@ -1,17 +1,17 @@
-import * as React from 'react'
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip'
+import * as React from 'react'
 import { cn } from '@/lib/utils'
 
 /**
  * Tooltip component built with Base UI for accessibility
  * Implements Arcadia design system tooltips
- * 
+ *
  * Features:
  * - Appears on hover/focus
  * - Keyboard accessible
  * - Screen reader support (but not announced - use Popover for critical info)
  * - Positioning with collision detection
- * 
+ *
  * @example
  * ```tsx
  * <TooltipProvider>
@@ -33,11 +33,7 @@ const TooltipTrigger = React.forwardRef<
   HTMLButtonElement,
   React.ComponentPropsWithoutRef<typeof BaseTooltip.Trigger>
 >(({ className, ...props }, ref) => (
-  <BaseTooltip.Trigger
-    ref={ref}
-    className={cn(className)}
-    {...props}
-  />
+  <BaseTooltip.Trigger ref={ref} className={cn(className)} {...props} />
 ))
 TooltipTrigger.displayName = 'TooltipTrigger'
 

@@ -1,17 +1,17 @@
-import * as React from 'react'
 import { Tabs as BaseTabs } from '@base-ui/react/tabs'
+import * as React from 'react'
 import { cn } from '@/lib/utils'
 
 /**
  * Tabs component built with Base UI for accessibility
  * Implements Arcadia design system tabbed navigation
- * 
+ *
  * Features:
  * - Keyboard accessible (Arrow keys for navigation, Home/End)
  * - Screen reader support
  * - Animated indicator
  * - Horizontal and vertical orientations
- * 
+ *
  * @example
  * ```tsx
  * <Tabs defaultValue="tab1">
@@ -34,15 +34,9 @@ export interface TabsProps {
   children: React.ReactNode
 }
 
-const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
-  ({ className, ...props }, ref) => (
-    <BaseTabs.Root
-      ref={ref}
-      className={cn('w-full', className)}
-      {...props}
-    />
-  )
-)
+const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(({ className, ...props }, ref) => (
+  <BaseTabs.Root ref={ref} className={cn('w-full', className)} {...props} />
+))
 Tabs.displayName = 'Tabs'
 
 const TabsList = React.forwardRef<

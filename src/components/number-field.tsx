@@ -1,9 +1,9 @@
 /**
  * NumberField Component
- * 
+ *
  * A numeric input with increment/decrement buttons and scrub area, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Increment/decrement buttons
  * - Scrub area for drag-to-change
@@ -12,7 +12,7 @@
  * - Step increments (small, regular, large)
  * - Number formatting (locale-aware)
  * - WCAG 2.1 AA compliant
- * 
+ *
  * @example
  * ```tsx
  * <NumberField.Root defaultValue={0} min={0} max={100}>
@@ -29,10 +29,10 @@
  * ```
  */
 
-import * as React from 'react'
 import { NumberField as BaseNumberField } from '@base-ui/react/number-field'
-import { cn } from '../lib/utils'
 import { Minus, Plus } from 'lucide-react'
+import * as React from 'react'
+import { cn } from '../lib/utils'
 
 // Root
 interface NumberFieldRootProps extends React.ComponentPropsWithoutRef<typeof BaseNumberField.Root> {
@@ -41,20 +41,16 @@ interface NumberFieldRootProps extends React.ComponentPropsWithoutRef<typeof Bas
 
 const NumberFieldRoot = React.forwardRef<HTMLDivElement, NumberFieldRootProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseNumberField.Root
-        ref={ref}
-        className={cn('w-full', className)}
-        {...props}
-      />
-    )
+    return <BaseNumberField.Root ref={ref} className={cn('w-full', className)} {...props} />
   }
 )
 
 NumberFieldRoot.displayName = 'NumberField.Root'
 
 // ScrubArea
-interface NumberFieldScrubAreaProps extends React.ComponentPropsWithoutRef<typeof BaseNumberField.ScrubArea> {
+interface NumberFieldScrubAreaProps extends React.ComponentPropsWithoutRef<
+  typeof BaseNumberField.ScrubArea
+> {
   className?: string
 }
 
@@ -80,32 +76,37 @@ const NumberFieldScrubArea = React.forwardRef<HTMLSpanElement, NumberFieldScrubA
 NumberFieldScrubArea.displayName = 'NumberField.ScrubArea'
 
 // ScrubAreaCursor
-interface NumberFieldScrubAreaCursorProps extends React.ComponentPropsWithoutRef<typeof BaseNumberField.ScrubAreaCursor> {
+interface NumberFieldScrubAreaCursorProps extends React.ComponentPropsWithoutRef<
+  typeof BaseNumberField.ScrubAreaCursor
+> {
   className?: string
 }
 
-const NumberFieldScrubAreaCursor = React.forwardRef<HTMLSpanElement, NumberFieldScrubAreaCursorProps>(
-  ({ className, ...props }, ref) => {
-    return (
-      <BaseNumberField.ScrubAreaCursor
-        ref={ref}
-        className={cn(
-          'pointer-events-none fixed',
-          'w-4 h-4',
-          'bg-brand-accent rounded-full',
-          'shadow-md',
-          className
-        )}
-        {...props}
-      />
-    )
-  }
-)
+const NumberFieldScrubAreaCursor = React.forwardRef<
+  HTMLSpanElement,
+  NumberFieldScrubAreaCursorProps
+>(({ className, ...props }, ref) => {
+  return (
+    <BaseNumberField.ScrubAreaCursor
+      ref={ref}
+      className={cn(
+        'pointer-events-none fixed',
+        'w-4 h-4',
+        'bg-brand-accent rounded-full',
+        'shadow-md',
+        className
+      )}
+      {...props}
+    />
+  )
+})
 
 NumberFieldScrubAreaCursor.displayName = 'NumberField.ScrubAreaCursor'
 
 // Group
-interface NumberFieldGroupProps extends React.ComponentPropsWithoutRef<typeof BaseNumberField.Group> {
+interface NumberFieldGroupProps extends React.ComponentPropsWithoutRef<
+  typeof BaseNumberField.Group
+> {
   className?: string
 }
 
@@ -133,7 +134,9 @@ const NumberFieldGroup = React.forwardRef<HTMLDivElement, NumberFieldGroupProps>
 NumberFieldGroup.displayName = 'NumberField.Group'
 
 // Decrement
-interface NumberFieldDecrementProps extends React.ComponentPropsWithoutRef<typeof BaseNumberField.Decrement> {
+interface NumberFieldDecrementProps extends React.ComponentPropsWithoutRef<
+  typeof BaseNumberField.Decrement
+> {
   className?: string
 }
 
@@ -165,7 +168,9 @@ const NumberFieldDecrement = React.forwardRef<HTMLButtonElement, NumberFieldDecr
 NumberFieldDecrement.displayName = 'NumberField.Decrement'
 
 // Input
-interface NumberFieldInputProps extends React.ComponentPropsWithoutRef<typeof BaseNumberField.Input> {
+interface NumberFieldInputProps extends React.ComponentPropsWithoutRef<
+  typeof BaseNumberField.Input
+> {
   className?: string
 }
 
@@ -196,7 +201,9 @@ const NumberFieldInput = React.forwardRef<HTMLInputElement, NumberFieldInputProp
 NumberFieldInput.displayName = 'NumberField.Input'
 
 // Increment
-interface NumberFieldIncrementProps extends React.ComponentPropsWithoutRef<typeof BaseNumberField.Increment> {
+interface NumberFieldIncrementProps extends React.ComponentPropsWithoutRef<
+  typeof BaseNumberField.Increment
+> {
   className?: string
 }
 

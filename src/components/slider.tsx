@@ -1,18 +1,18 @@
-import * as React from 'react'
 import { Slider as BaseSlider } from '@base-ui/react/slider'
+import * as React from 'react'
 import { cn } from '@/lib/utils'
 
 /**
  * Slider component built with Base UI for accessibility
  * Implements Arcadia design system range input
- * 
+ *
  * Features:
  * - Keyboard accessible (Arrow keys, Page Up/Down, Home/End)
  * - Screen reader support with formatted values
  * - Focus visible indicators
  * - Smooth dragging interaction
  * - Supports single and range sliders
- * 
+ *
  * @example
  * ```tsx
  * // Single value slider
@@ -23,7 +23,7 @@ import { cn } from '@/lib/utils'
  *   max={100}
  *   step={1}
  * />
- * 
+ *
  * // Range slider
  * <Slider
  *   value={[min, max]}
@@ -34,11 +34,14 @@ import { cn } from '@/lib/utils'
  * ```
  */
 
-export interface SliderProps extends Omit<React.ComponentPropsWithoutRef<typeof BaseSlider.Root>, 'value' | 'defaultValue' | 'onValueChange'> {
+export interface SliderProps extends Omit<
+  React.ComponentPropsWithoutRef<typeof BaseSlider.Root>,
+  'value' | 'defaultValue' | 'onValueChange' | 'onValueCommitted'
+> {
   value?: number | number[]
   defaultValue?: number | number[]
   onValueChange?: (value: number | number[]) => void
-  onValueCommitted?: (value: number | number[]) => void
+  onValueCommitted?: (value: number | readonly number[]) => void
   min?: number
   max?: number
   step?: number
@@ -51,15 +54,22 @@ export interface SliderProps extends Omit<React.ComponentPropsWithoutRef<typeof 
 const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
   ({ className, value, defaultValue, ...props }, ref) => {
     // Ensure value is always an array for rendering thumbs
-    const valueArray = Array.isArray(value)
-      ? value
-      : value !== undefined
-      ? [value]
-      : Array.isArray(defaultValue)
-      ? defaultValue
-      : defaultValue !== undefined
-      ? [defaultValue]
-      : [0]
+    const getValueArray = () => {
+      if (Array.isArray(value)) {
+        return value
+      }
+      if (value !== undefined) {
+        return [value]
+      }
+      if (Array.isArray(defaultValue)) {
+        return defaultValue
+      }
+      if (defaultValue !== undefined) {
+        return [defaultValue]
+      }
+      return [0]
+    }
+    const valueArray = getValueArray()
 
     return (
       <BaseSlider.Root
