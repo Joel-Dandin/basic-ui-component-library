@@ -10,7 +10,7 @@ export default {
         'brand-white': '#FFFFFF',
         'brand-black': '#0A0A0B',
         'brand-accent': '#007EA7',
-        
+
         // Grey scale
         'grey-100': '#F6F7F8',
         'grey-200': '#E9EBEE',
@@ -21,7 +21,7 @@ export default {
         'grey-700': '#4A525B',
         'grey-800': '#2F353B',
         'grey-900': '#171A1D',
-        
+
         // Signal colors
         success: '#00A870',
         warning: '#FFB400',

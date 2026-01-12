@@ -1,8 +1,11 @@
-import * as React from 'react'
 import { Switch as BaseSwitch } from '@base-ui/react/switch'
+import * as React from 'react'
 import { cn } from '@/lib/utils'
 
-export interface SwitchProps extends Omit<React.ComponentPropsWithoutRef<typeof BaseSwitch.Root>, 'checked' | 'onCheckedChange'> {
+export interface SwitchProps extends Omit<
+  React.ComponentPropsWithoutRef<typeof BaseSwitch.Root>,
+  'checked' | 'onCheckedChange'
+> {
   checked?: boolean
   defaultChecked?: boolean
   onCheckedChange?: (checked: boolean) => void
@@ -17,34 +20,24 @@ export interface SwitchProps extends Omit<React.ComponentPropsWithoutRef<typeof 
 /**
  * Switch component built with Base UI for accessibility
  * Implements Arcadia design system with focus on accessible interactions
- * 
+ *
  * Features:
  * - Keyboard accessible (Space/Enter to toggle)
  * - Screen reader support
  * - Focus visible indicators
  * - Smooth animations (respects prefers-reduced-motion)
- * 
+ *
  * @example
  * ```tsx
- * <Switch 
- *   checked={enabled} 
+ * <Switch
+ *   checked={enabled}
  *   onCheckedChange={setEnabled}
  *   aria-label="Enable notifications"
  * />
  * ```
  */
 const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
-  (
-    {
-      checked,
-      defaultChecked,
-      onCheckedChange,
-      disabled,
-      className,
-      ...props
-    },
-    ref
-  ) => {
+  ({ checked, defaultChecked, onCheckedChange, disabled, className, ...props }, ref) => {
     return (
       <BaseSwitch.Root
         ref={ref}

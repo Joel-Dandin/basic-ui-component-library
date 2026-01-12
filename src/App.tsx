@@ -1,63 +1,82 @@
-import * as React from 'react'
-import { 
-  Moon, Sun, Monitor, Check, ChevronRight, Bell, 
-  Settings, Download, Trash2, 
-  Edit2, Copy, Share2, Star, Plus, Minus, Search,
-  Info, CheckCircle2, XCircle, Menu as MenuIcon,
-  PlayCircle, PauseCircle, SkipForward, Volume2
+import {
+  Bell,
+  Check,
+  CheckCircle2,
+  ChevronRight,
+  Copy,
+  Download,
+  Edit2,
+  Info,
+  Menu as MenuIcon,
+  Minus,
+  Monitor,
+  Moon,
+  PauseCircle,
+  PlayCircle,
+  Plus,
+  Search,
+  Settings,
+  Share2,
+  SkipForward,
+  Star,
+  Sun,
+  Trash2,
+  Volume2,
+  XCircle,
 } from 'lucide-react'
+import * as React from 'react'
+import { Accordion } from './components/accordion'
+import { AlertDialog } from './components/alert-dialog'
+import { Autocomplete } from './components/autocomplete'
+import { Avatar } from './components/avatar'
 import { Button } from './components/button'
 import {
   Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter,
 } from './components/card'
-import { Switch } from './components/switch'
 import { Checkbox } from './components/checkbox'
-import { ThemeProvider, useTheme } from './components/theme-provider'
+import { CheckboxGroup } from './components/checkbox-group'
+import { Collapsible } from './components/collapsible'
+import { Combobox } from './components/combobox'
+import { ContextMenu } from './components/context-menu'
 import {
   Dialog,
-  DialogTrigger,
-  DialogPortal,
+  DialogClose,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogDescription,
   DialogFooter,
-  DialogClose,
+  DialogHeader,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
 } from './components/dialog'
-import { RadioGroup, RadioGroupItem } from './components/radio-group'
-import { Slider } from './components/slider'
-import { Tabs, TabsList, TabsTrigger, TabsContent } from './components/tabs'
-import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from './components/tooltip'
-import { Progress } from './components/progress'
-import { Separator } from './components/separator'
-import { Input } from './components/input'
-import { Select } from './components/select'
-import { Popover } from './components/popover'
-import { AlertDialog } from './components/alert-dialog'
-import { Accordion } from './components/accordion'
-import { Collapsible } from './components/collapsible'
-import { Toggle } from './components/toggle'
-import { NumberField } from './components/number-field'
-import { Menu } from './components/menu'
-import { Avatar } from './components/avatar'
-import { CheckboxGroup } from './components/checkbox-group'
 import { Field } from './components/field'
 import { Fieldset } from './components/fieldset'
 import { Form } from './components/form'
+import { Input } from './components/input'
+import { Menu } from './components/menu'
 import { Meter } from './components/meter'
+import { NumberField } from './components/number-field'
+import { Popover } from './components/popover'
+import { PreviewCard } from './components/preview-card'
+import { Progress } from './components/progress'
+import { RadioGroup, RadioGroupItem } from './components/radio-group'
+import { ScrollArea } from './components/scroll-area'
+import { Select } from './components/select'
+import { Separator } from './components/separator'
+import { Slider } from './components/slider'
+import { Switch } from './components/switch'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/tabs'
+import { ThemeProvider, useTheme } from './components/theme-provider'
+import { Toast, useToast } from './components/toast'
+import { Toggle } from './components/toggle'
 import { ToggleGroup } from './components/toggle-group'
 import { Toolbar } from './components/toolbar'
-import { ScrollArea } from './components/scroll-area'
-import { Toast, useToast } from './components/toast'
-import { ContextMenu } from './components/context-menu'
-import { PreviewCard } from './components/preview-card'
-import { Autocomplete } from './components/autocomplete'
-import { Combobox } from './components/combobox'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './components/tooltip'
 
 function ThemeToggle() {
   const { theme, setTheme } = useTheme()
@@ -94,7 +113,7 @@ function ThemeToggle() {
 
 function DemoContent() {
   const toastManager = useToast()
-  
+
   // Form state
   const [notifications, setNotifications] = React.useState(true)
   const [marketing, setMarketing] = React.useState(false)
@@ -105,20 +124,38 @@ function DemoContent() {
   const [selectedFruit, setSelectedFruit] = React.useState<string>('apple')
   const [comboboxValue, setComboboxValue] = React.useState<string | null>(null)
   const [autocompleteValue, setAutocompleteValue] = React.useState('')
-  
+
   // UI state
   const [dialogOpen, setDialogOpen] = React.useState(false)
   const [activeTab, setActiveTab] = React.useState('overview')
   const [alignment, setAlignment] = React.useState<string[]>(['left'])
-  
+
   // Numeric state
   const [sliderValue, setSliderValue] = React.useState([50])
   const [volume, setVolume] = React.useState([75])
   const [quantity, setQuantity] = React.useState(5)
   const [progressValue, setProgressValue] = React.useState(60)
 
-  const tags = ['React', 'TypeScript', 'Tailwind', 'Vite', 'Base UI', 'Accessibility', 'Design System', 'Components']
-  const fruits = ['Apple', 'Banana', 'Orange', 'Grape', 'Mango', 'Strawberry', 'Pineapple', 'Watermelon']
+  const tags = [
+    'React',
+    'TypeScript',
+    'Tailwind',
+    'Vite',
+    'Base UI',
+    'Accessibility',
+    'Design System',
+    'Components',
+  ]
+  const fruits = [
+    'Apple',
+    'Banana',
+    'Orange',
+    'Grape',
+    'Mango',
+    'Strawberry',
+    'Pineapple',
+    'Watermelon',
+  ]
 
   React.useEffect(() => {
     const timer = setInterval(() => {
@@ -152,14 +189,11 @@ function DemoContent() {
             <Card variant="default">
               <CardHeader>
                 <CardTitle>Reduced</CardTitle>
-                <CardDescription>
-                  Minimalism in design—only what matters
-                </CardDescription>
+                <CardDescription>Minimalism in design—only what matters</CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="text-body-s text-grey-600 dark:text-grey-400">
-                  Every element serves a purpose. No unnecessary decoration or
-                  complexity.
+                  Every element serves a purpose. No unnecessary decoration or complexity.
                 </p>
               </CardContent>
             </Card>
@@ -167,9 +201,7 @@ function DemoContent() {
             <Card variant="default">
               <CardHeader>
                 <CardTitle>Clear</CardTitle>
-                <CardDescription>
-                  Hierarchical and intentional structure
-                </CardDescription>
+                <CardDescription>Hierarchical and intentional structure</CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="text-body-s text-grey-600 dark:text-grey-400">
@@ -181,9 +213,7 @@ function DemoContent() {
             <Card variant="default">
               <CardHeader>
                 <CardTitle>Human-Centric</CardTitle>
-                <CardDescription>
-                  Accessibility and inclusivity first
-                </CardDescription>
+                <CardDescription>Accessibility and inclusivity first</CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="text-body-s text-grey-600 dark:text-grey-400">
@@ -195,9 +225,7 @@ function DemoContent() {
         </section>
 
         <section className="mb-16">
-          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
-            Buttons
-          </h2>
+          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">Buttons</h2>
           <div className="space-y-6">
             <Card>
               <CardHeader>
@@ -206,10 +234,18 @@ function DemoContent() {
               </CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-4">
-                  <Button variant="primary" size="sm">Small</Button>
-                  <Button variant="primary" size="md">Medium</Button>
-                  <Button variant="primary" size="lg">Large</Button>
-                  <Button variant="primary" disabled>Disabled</Button>
+                  <Button variant="primary" size="sm">
+                    Small
+                  </Button>
+                  <Button variant="primary" size="md">
+                    Medium
+                  </Button>
+                  <Button variant="primary" size="lg">
+                    Large
+                  </Button>
+                  <Button variant="primary" disabled>
+                    Disabled
+                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -221,10 +257,18 @@ function DemoContent() {
               </CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-4">
-                  <Button variant="secondary" size="sm">Small</Button>
-                  <Button variant="secondary" size="md">Medium</Button>
-                  <Button variant="secondary" size="lg">Large</Button>
-                  <Button variant="secondary" disabled>Disabled</Button>
+                  <Button variant="secondary" size="sm">
+                    Small
+                  </Button>
+                  <Button variant="secondary" size="md">
+                    Medium
+                  </Button>
+                  <Button variant="secondary" size="lg">
+                    Large
+                  </Button>
+                  <Button variant="secondary" disabled>
+                    Disabled
+                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -236,10 +280,18 @@ function DemoContent() {
               </CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-4">
-                  <Button variant="tertiary" size="sm">Small</Button>
-                  <Button variant="tertiary" size="md">Medium</Button>
-                  <Button variant="tertiary" size="lg">Large</Button>
-                  <Button variant="tertiary" disabled>Disabled</Button>
+                  <Button variant="tertiary" size="sm">
+                    Small
+                  </Button>
+                  <Button variant="tertiary" size="md">
+                    Medium
+                  </Button>
+                  <Button variant="tertiary" size="lg">
+                    Large
+                  </Button>
+                  <Button variant="tertiary" disabled>
+                    Disabled
+                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -247,9 +299,7 @@ function DemoContent() {
         </section>
 
         <section className="mb-16">
-          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">
-            Cards
-          </h2>
+          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">Cards</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Card variant="default">
               <CardHeader>
@@ -262,7 +312,9 @@ function DemoContent() {
                 </p>
               </CardContent>
               <CardFooter>
-                <Button variant="secondary" size="sm">Action</Button>
+                <Button variant="secondary" size="sm">
+                  Action
+                </Button>
               </CardFooter>
             </Card>
 
@@ -307,17 +359,17 @@ function DemoContent() {
                 <div className="space-y-4">
                   <Field.Root>
                     <Field.Label>Email</Field.Label>
-                    <Field.Control 
+                    <Field.Control
                       render={
-                        <Input 
-                          type="email" 
+                        <Input
+                          type="email"
                           placeholder="john@example.com"
                           value={emailValue}
                           onInput={(e) => setEmailValue((e.target as HTMLInputElement).value)}
                         />
-                      } 
+                      }
                     />
-                    <Field.Description>We'll never share your email</Field.Description>
+                    <Field.Description>We&apos;ll never share your email</Field.Description>
                   </Field.Root>
                   <Field.Root>
                     <Field.Label>Password</Field.Label>
@@ -325,13 +377,13 @@ function DemoContent() {
                   </Field.Root>
                   <Field.Root>
                     <Field.Label>Search</Field.Label>
-                    <Field.Control 
+                    <Field.Control
                       render={
                         <div className="relative">
                           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-grey-500" />
                           <Input placeholder="Search..." className="pl-9" />
                         </div>
-                      } 
+                      }
                     />
                   </Field.Root>
                 </div>
@@ -356,7 +408,9 @@ function DemoContent() {
                         <Field.Label>Bio</Field.Label>
                         <Field.Control render={<Input placeholder="About you..." />} />
                       </Field.Root>
-                      <Button type="submit" variant="primary" size="sm">Save</Button>
+                      <Button type="submit" variant="primary" size="sm">
+                        Save
+                      </Button>
                     </div>
                   </Fieldset.Root>
                 </Form>
@@ -371,11 +425,19 @@ function DemoContent() {
               <CardContent>
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <label htmlFor="notifications" className="cursor-pointer">Notifications</label>
-                    <Switch id="notifications" checked={notifications} onCheckedChange={setNotifications} />
+                    <label htmlFor="notifications" className="cursor-pointer">
+                      Notifications
+                    </label>
+                    <Switch
+                      id="notifications"
+                      checked={notifications}
+                      onCheckedChange={setNotifications}
+                    />
                   </div>
                   <div className="flex items-center justify-between">
-                    <label htmlFor="marketing" className="cursor-pointer">Marketing</label>
+                    <label htmlFor="marketing" className="cursor-pointer">
+                      Marketing
+                    </label>
                     <Switch id="marketing" checked={marketing} onCheckedChange={setMarketing} />
                   </div>
                   <div className="flex items-center justify-between">
@@ -395,22 +457,30 @@ function DemoContent() {
                 <div className="space-y-6">
                   <div className="flex items-start gap-3">
                     <Checkbox id="select-all" checked={selectAll} onCheckedChange={setSelectAll} />
-                    <label htmlFor="select-all" className="cursor-pointer">Select All</label>
+                    <label htmlFor="select-all" className="cursor-pointer">
+                      Select All
+                    </label>
                   </div>
                   <Separator />
                   <CheckboxGroup value={selectedItems} onValueChange={setSelectedItems}>
                     <div className="space-y-3">
                       <div className="flex items-center gap-2">
                         <Checkbox id="item-notifications" value="notifications" />
-                        <label htmlFor="item-notifications" className="cursor-pointer text-sm">Notifications</label>
+                        <label htmlFor="item-notifications" className="cursor-pointer text-sm">
+                          Notifications
+                        </label>
                       </div>
                       <div className="flex items-center gap-2">
                         <Checkbox id="item-updates" value="updates" />
-                        <label htmlFor="item-updates" className="cursor-pointer text-sm">Updates</label>
+                        <label htmlFor="item-updates" className="cursor-pointer text-sm">
+                          Updates
+                        </label>
                       </div>
                       <div className="flex items-center gap-2">
                         <Checkbox id="item-newsletter" value="newsletter" />
-                        <label htmlFor="item-newsletter" className="cursor-pointer text-sm">Newsletter</label>
+                        <label htmlFor="item-newsletter" className="cursor-pointer text-sm">
+                          Newsletter
+                        </label>
                       </div>
                     </div>
                   </CheckboxGroup>
@@ -432,7 +502,10 @@ function DemoContent() {
                 <CardDescription>Dropdown selection</CardDescription>
               </CardHeader>
               <CardContent>
-                <Select.Root value={selectedFruit} onValueChange={(val) => setSelectedFruit(val as string)}>
+                <Select.Root
+                  value={selectedFruit}
+                  onValueChange={(val) => setSelectedFruit(val as string)}
+                >
                   <Select.Trigger className="w-full">
                     <Select.Value placeholder="Choose a fruit" />
                     <Select.Icon />
@@ -461,9 +534,9 @@ function DemoContent() {
                 <CardDescription>Searchable selection</CardDescription>
               </CardHeader>
               <CardContent>
-                <Combobox.Root 
-                  items={fruits} 
-                  value={comboboxValue} 
+                <Combobox.Root
+                  items={fruits}
+                  value={comboboxValue}
                   onValueChange={(val) => setComboboxValue(val as string)}
                 >
                   <Combobox.Input placeholder="Search fruits..." />
@@ -491,7 +564,7 @@ function DemoContent() {
                 <CardDescription>Auto-suggest input</CardDescription>
               </CardHeader>
               <CardContent>
-                <Autocomplete.Root 
+                <Autocomplete.Root
                   items={tags}
                   value={autocompleteValue}
                   onValueChange={(val) => setAutocompleteValue(val as string)}
@@ -502,9 +575,7 @@ function DemoContent() {
                       <Autocomplete.Popup>
                         <Autocomplete.List>
                           {(item: string) => (
-                            <Autocomplete.Item value={item}>
-                              {item}
-                            </Autocomplete.Item>
+                            <Autocomplete.Item value={item}>{item}</Autocomplete.Item>
                           )}
                         </Autocomplete.List>
                       </Autocomplete.Popup>
@@ -520,18 +591,27 @@ function DemoContent() {
                 <CardDescription>Single selection</CardDescription>
               </CardHeader>
               <CardContent>
-                <RadioGroup value={selectedSize} onValueChange={(val) => setSelectedSize(val as string)}>
+                <RadioGroup
+                  value={selectedSize}
+                  onValueChange={(val) => setSelectedSize(val as string)}
+                >
                   <div className="flex items-center gap-2 mb-2">
                     <RadioGroupItem value="s" id="size-s" />
-                    <label htmlFor="size-s" className="cursor-pointer">Small</label>
+                    <label htmlFor="size-s" className="cursor-pointer">
+                      Small
+                    </label>
                   </div>
                   <div className="flex items-center gap-2 mb-2">
                     <RadioGroupItem value="m" id="size-m" />
-                    <label htmlFor="size-m" className="cursor-pointer">Medium</label>
+                    <label htmlFor="size-m" className="cursor-pointer">
+                      Medium
+                    </label>
                   </div>
                   <div className="flex items-center gap-2">
                     <RadioGroupItem value="l" id="size-l" />
-                    <label htmlFor="size-l" className="cursor-pointer">Large</label>
+                    <label htmlFor="size-l" className="cursor-pointer">
+                      Large
+                    </label>
                   </div>
                 </RadioGroup>
               </CardContent>
@@ -568,14 +648,18 @@ function DemoContent() {
                         </Field.Root>
                         <Field.Root>
                           <Field.Label>Email</Field.Label>
-                          <Field.Control render={<Input type="email" placeholder="john@example.com" />} />
+                          <Field.Control
+                            render={<Input type="email" placeholder="john@example.com" />}
+                          />
                         </Field.Root>
                       </div>
                       <DialogFooter>
                         <DialogClose>
                           <Button variant="secondary">Cancel</Button>
                         </DialogClose>
-                        <Button variant="primary" onClick={() => setDialogOpen(false)}>Save</Button>
+                        <Button variant="primary" onClick={() => setDialogOpen(false)}>
+                          Save
+                        </Button>
                       </DialogFooter>
                     </DialogContent>
                   </DialogPortal>
@@ -683,7 +767,9 @@ function DemoContent() {
                 <p className="text-sm">
                   Hover{' '}
                   <PreviewCard.Root>
-                    <PreviewCard.Trigger href="#" className="underline">this link</PreviewCard.Trigger>
+                    <PreviewCard.Trigger href="#" className="underline">
+                      this link
+                    </PreviewCard.Trigger>
                     <PreviewCard.Portal>
                       <PreviewCard.Positioner>
                         <PreviewCard.Popup>
@@ -695,8 +781,8 @@ function DemoContent() {
                         </PreviewCard.Popup>
                       </PreviewCard.Positioner>
                     </PreviewCard.Portal>
-                  </PreviewCard.Root>
-                  {' '}for preview
+                  </PreviewCard.Root>{' '}
+                  for preview
                 </p>
               </CardContent>
             </Card>
@@ -715,7 +801,12 @@ function DemoContent() {
                 <CardDescription>Value: {sliderValue[0]}</CardDescription>
               </CardHeader>
               <CardContent>
-                <Slider value={sliderValue} onValueChange={(val) => setSliderValue(Array.isArray(val) ? val : [val])} min={0} max={100} />
+                <Slider
+                  value={sliderValue}
+                  onValueChange={(val) => setSliderValue(Array.isArray(val) ? val : [val])}
+                  min={0}
+                  max={100}
+                />
               </CardContent>
             </Card>
 
@@ -753,11 +844,18 @@ function DemoContent() {
                 <CardDescription>Qty: {quantity}</CardDescription>
               </CardHeader>
               <CardContent>
-                <NumberField.Root value={quantity} onValueChange={(val) => setQuantity(typeof val === 'number' ? val : 0)}>
+                <NumberField.Root
+                  value={quantity}
+                  onValueChange={(val) => setQuantity(typeof val === 'number' ? val : 0)}
+                >
                   <NumberField.Group>
-                    <NumberField.Decrement><Minus className="h-4 w-4" /></NumberField.Decrement>
+                    <NumberField.Decrement>
+                      <Minus className="h-4 w-4" />
+                    </NumberField.Decrement>
                     <NumberField.Input />
-                    <NumberField.Increment><Plus className="h-4 w-4" /></NumberField.Increment>
+                    <NumberField.Increment>
+                      <Plus className="h-4 w-4" />
+                    </NumberField.Increment>
                   </NumberField.Group>
                 </NumberField.Root>
               </CardContent>
@@ -777,7 +875,10 @@ function DemoContent() {
                 <CardDescription>Organized content sections</CardDescription>
               </CardHeader>
               <CardContent>
-                <Tabs value={activeTab} onValueChange={(val: string | number | null) => val && setActiveTab(String(val))}>
+                <Tabs
+                  value={activeTab}
+                  onValueChange={(val: string | number | null) => val && setActiveTab(String(val))}
+                >
                   <TabsList>
                     <TabsTrigger value="overview">Overview</TabsTrigger>
                     <TabsTrigger value="analytics">Analytics</TabsTrigger>
@@ -787,7 +888,9 @@ function DemoContent() {
                   <TabsContent value="overview">
                     <div className="py-6">
                       <h3 className="font-semibold mb-2">Overview</h3>
-                      <p className="text-grey-600 dark:text-grey-400">Quick snapshot of key metrics</p>
+                      <p className="text-grey-600 dark:text-grey-400">
+                        Quick snapshot of key metrics
+                      </p>
                     </div>
                   </TabsContent>
                   <TabsContent value="analytics">
@@ -799,7 +902,9 @@ function DemoContent() {
                   <TabsContent value="reports">
                     <div className="py-6">
                       <h3 className="font-semibold mb-2">Reports</h3>
-                      <p className="text-grey-600 dark:text-grey-400">Comprehensive activity reports</p>
+                      <p className="text-grey-600 dark:text-grey-400">
+                        Comprehensive activity reports
+                      </p>
                     </div>
                   </TabsContent>
                   <TabsContent value="settings">
@@ -833,7 +938,8 @@ function DemoContent() {
                         <Accordion.Trigger>Is it accessible?</Accordion.Trigger>
                       </Accordion.Header>
                       <Accordion.Panel>
-                        Yes! WCAG 2.1 AA compliant with keyboard navigation and screen reader support.
+                        Yes! WCAG 2.1 AA compliant with keyboard navigation and screen reader
+                        support.
                       </Accordion.Panel>
                     </Accordion.Item>
                     <Accordion.Item value="item-3">
@@ -893,10 +999,19 @@ function DemoContent() {
                   <Menu.Portal>
                     <Menu.Positioner>
                       <Menu.Popup>
-                        <Menu.Item><Edit2 className="h-4 w-4 mr-2" />Edit</Menu.Item>
-                        <Menu.Item><Copy className="h-4 w-4 mr-2" />Duplicate</Menu.Item>
+                        <Menu.Item>
+                          <Edit2 className="h-4 w-4 mr-2" />
+                          Edit
+                        </Menu.Item>
+                        <Menu.Item>
+                          <Copy className="h-4 w-4 mr-2" />
+                          Duplicate
+                        </Menu.Item>
                         <Menu.Separator />
-                        <Menu.Item><Trash2 className="h-4 w-4 mr-2" />Delete</Menu.Item>
+                        <Menu.Item>
+                          <Trash2 className="h-4 w-4 mr-2" />
+                          Delete
+                        </Menu.Item>
                       </Menu.Popup>
                     </Menu.Positioner>
                   </Menu.Portal>
@@ -919,10 +1034,19 @@ function DemoContent() {
                   <ContextMenu.Portal>
                     <ContextMenu.Positioner>
                       <ContextMenu.Popup>
-                        <ContextMenu.Item><Copy className="h-4 w-4 mr-2" />Copy</ContextMenu.Item>
-                        <ContextMenu.Item><Share2 className="h-4 w-4 mr-2" />Share</ContextMenu.Item>
+                        <ContextMenu.Item>
+                          <Copy className="h-4 w-4 mr-2" />
+                          Copy
+                        </ContextMenu.Item>
+                        <ContextMenu.Item>
+                          <Share2 className="h-4 w-4 mr-2" />
+                          Share
+                        </ContextMenu.Item>
                         <ContextMenu.Separator />
-                        <ContextMenu.Item><Download className="h-4 w-4 mr-2" />Download</ContextMenu.Item>
+                        <ContextMenu.Item>
+                          <Download className="h-4 w-4 mr-2" />
+                          Download
+                        </ContextMenu.Item>
                       </ContextMenu.Popup>
                     </ContextMenu.Positioner>
                   </ContextMenu.Portal>
@@ -937,11 +1061,19 @@ function DemoContent() {
               </CardHeader>
               <CardContent>
                 <Toolbar.Root>
-                  <Toolbar.Button aria-label="Bold"><strong>B</strong></Toolbar.Button>
-                  <Toolbar.Button aria-label="Italic"><em>I</em></Toolbar.Button>
-                  <Toolbar.Button aria-label="Underline"><u>U</u></Toolbar.Button>
+                  <Toolbar.Button aria-label="Bold">
+                    <strong>B</strong>
+                  </Toolbar.Button>
+                  <Toolbar.Button aria-label="Italic">
+                    <em>I</em>
+                  </Toolbar.Button>
+                  <Toolbar.Button aria-label="Underline">
+                    <u>U</u>
+                  </Toolbar.Button>
                   <Toolbar.Separator />
-                  <Toolbar.Button aria-label="Copy"><Copy className="h-4 w-4" /></Toolbar.Button>
+                  <Toolbar.Button aria-label="Copy">
+                    <Copy className="h-4 w-4" />
+                  </Toolbar.Button>
                 </Toolbar.Root>
               </CardContent>
             </Card>
@@ -988,9 +1120,15 @@ function DemoContent() {
               </CardHeader>
               <CardContent>
                 <div className="flex items-center gap-3">
-                  <Avatar.Root size="sm"><Avatar.Fallback>JD</Avatar.Fallback></Avatar.Root>
-                  <Avatar.Root size="md"><Avatar.Fallback>AB</Avatar.Fallback></Avatar.Root>
-                  <Avatar.Root size="lg"><Avatar.Fallback>CD</Avatar.Fallback></Avatar.Root>
+                  <Avatar.Root size="sm">
+                    <Avatar.Fallback>JD</Avatar.Fallback>
+                  </Avatar.Root>
+                  <Avatar.Root size="md">
+                    <Avatar.Fallback>AB</Avatar.Fallback>
+                  </Avatar.Root>
+                  <Avatar.Root size="lg">
+                    <Avatar.Fallback>CD</Avatar.Fallback>
+                  </Avatar.Root>
                 </div>
               </CardContent>
             </Card>
@@ -1048,29 +1186,47 @@ function DemoContent() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-2">
-                  <Button 
-                    variant="secondary" 
+                  <Button
+                    variant="secondary"
                     size="sm"
                     className="w-full"
-                    onClick={() => toastManager.add({ title: 'Success', description: 'Changes saved', type: 'success' })}
+                    onClick={() =>
+                      toastManager.add({
+                        title: 'Success',
+                        description: 'Changes saved',
+                        type: 'success',
+                      })
+                    }
                   >
                     <CheckCircle2 className="h-4 w-4 mr-2" />
                     Success
                   </Button>
-                  <Button 
-                    variant="secondary" 
+                  <Button
+                    variant="secondary"
                     size="sm"
                     className="w-full"
-                    onClick={() => toastManager.add({ title: 'Error', description: 'Something went wrong', type: 'error' })}
+                    onClick={() =>
+                      toastManager.add({
+                        title: 'Error',
+                        description: 'Something went wrong',
+                        type: 'error',
+                      })
+                    }
                   >
                     <XCircle className="h-4 w-4 mr-2" />
                     Error
                   </Button>
-                  <Button 
-                    variant="secondary" 
+                  <Button
+                    variant="secondary"
                     size="sm"
                     className="w-full"
-                    onClick={() => toastManager.add({ title: 'Info', description: 'New features available', type: 'loading' })}
+                    onClick={() =>
+                      toastManager.add({
+                        title: 'Info',
+                        description: 'New features available',
+                        type: 'loading',
+                      })
+                    }
                   >
                     <Info className="h-4 w-4 mr-2" />
                     Info
@@ -1087,13 +1243,25 @@ function DemoContent() {
               <CardContent>
                 <div className="space-y-4">
                   <div className="flex items-center gap-4">
-                    <Button variant="secondary" size="sm"><PlayCircle className="h-5 w-5" /></Button>
-                    <Button variant="secondary" size="sm"><PauseCircle className="h-5 w-5" /></Button>
-                    <Button variant="secondary" size="sm"><SkipForward className="h-5 w-5" /></Button>
+                    <Button variant="secondary" size="sm">
+                      <PlayCircle className="h-5 w-5" />
+                    </Button>
+                    <Button variant="secondary" size="sm">
+                      <PauseCircle className="h-5 w-5" />
+                    </Button>
+                    <Button variant="secondary" size="sm">
+                      <SkipForward className="h-5 w-5" />
+                    </Button>
                   </div>
                   <div className="flex items-center gap-3">
                     <Volume2 className="h-4 w-4" />
-                    <Slider value={volume} onValueChange={(val) => setVolume(Array.isArray(val) ? val : [val])} min={0} max={100} className="flex-1" />
+                    <Slider
+                      value={volume}
+                      onValueChange={(val) => setVolume(Array.isArray(val) ? val : [val])}
+                      min={0}
+                      max={100}
+                      className="flex-1"
+                    />
                     <span className="text-sm w-12 text-right">{volume[0]}%</span>
                   </div>
                 </div>

@@ -1,16 +1,16 @@
 /**
  * Menubar Component
- * 
+ *
  * A menu bar providing commands and options for applications, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Horizontal menu bar
  * - Multiple menu roots
  * - Keyboard navigation
  * - Integration with Menu component
  * - WCAG 2.1 AA compliant
- * 
+ *
  * @example
  * ```tsx
  * <Menubar>
@@ -29,8 +29,8 @@
  * ```
  */
 
-import * as React from 'react'
 import { Menubar as BaseMenubar } from '@base-ui/react/menubar'
+import * as React from 'react'
 import { cn } from '../lib/utils'
 
 interface MenubarProps extends React.ComponentPropsWithoutRef<typeof BaseMenubar> {

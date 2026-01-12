@@ -1,9 +1,9 @@
 /**
  * Field Component
- * 
+ *
  * Provides labeling and validation for form controls, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Automatic label association
  * - Built-in validation
@@ -11,7 +11,7 @@
  * - Description text
  * - WCAG 2.1 AA compliant
  * - Validation modes (onSubmit, onChange, onBlur)
- * 
+ *
  * @example
  * ```tsx
  * <Field.Root name="email" validate={(value) => value.includes('@') ? null : 'Invalid email'}>
@@ -23,8 +23,8 @@
  * ```
  */
 
-import * as React from 'react'
 import { Field as BaseField } from '@base-ui/react/field'
+import * as React from 'react'
 import { cn } from '../lib/utils'
 
 // Root
@@ -34,13 +34,7 @@ interface FieldRootProps extends React.ComponentPropsWithoutRef<typeof BaseField
 
 const FieldRoot = React.forwardRef<HTMLDivElement, FieldRootProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseField.Root
-        ref={ref}
-        className={cn('space-y-2', className)}
-        {...props}
-      />
-    )
+    return <BaseField.Root ref={ref} className={cn('space-y-2', className)} {...props} />
   }
 )
 
@@ -100,7 +94,9 @@ const FieldControl = React.forwardRef<HTMLInputElement, FieldControlProps>(
 FieldControl.displayName = 'Field.Control'
 
 // Description
-interface FieldDescriptionProps extends React.ComponentPropsWithoutRef<typeof BaseField.Description> {
+interface FieldDescriptionProps extends React.ComponentPropsWithoutRef<
+  typeof BaseField.Description
+> {
   className?: string
 }
 
@@ -129,13 +125,7 @@ interface FieldItemProps extends React.ComponentPropsWithoutRef<typeof BaseField
 
 const FieldItem = React.forwardRef<HTMLDivElement, FieldItemProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseField.Item
-        ref={ref}
-        className={cn('space-y-2', className)}
-        {...props}
-      />
-    )
+    return <BaseField.Item ref={ref} className={cn('space-y-2', className)} {...props} />
   }
 )
 
@@ -151,10 +141,7 @@ const FieldError = React.forwardRef<HTMLDivElement, FieldErrorProps>(
     return (
       <BaseField.Error
         ref={ref}
-        className={cn(
-          'text-xs font-medium text-error',
-          className
-        )}
+        className={cn('text-xs font-medium text-error', className)}
         {...props}
       />
     )

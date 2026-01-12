@@ -1,9 +1,9 @@
 /**
  * Toast Component
- * 
+ *
  * A notification system with stacking, animations, and swipe-to-dismiss, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Stacked and anchored toasts
  * - Promise-based toasts (loading, success, error)
@@ -11,7 +11,7 @@
  * - Action buttons and undo support
  * - Global toast manager
  * - WCAG 2.1 AA compliant
- * 
+ *
  * @example
  * ```tsx
  * // Wrap app with Provider
@@ -19,16 +19,16 @@
  *   <App />
  *   <ToastRenderer />
  * </Toast.Provider>
- * 
+ *
  * // Use manager to create toasts
  * const toastManager = Toast.useToastManager();
  * toastManager.add({ title: 'Success', description: 'Changes saved' });
  * ```
  */
 
-import * as React from 'react'
 import { Toast as BaseToast } from '@base-ui/react/toast'
 import { X } from 'lucide-react'
+import * as React from 'react'
 import { cn } from '../lib/utils'
 
 // Create global toast managers
@@ -40,14 +40,14 @@ interface ToastProviderProps extends React.ComponentPropsWithoutRef<typeof BaseT
   className?: string
 }
 
-const ToastProvider: React.FC<ToastProviderProps> = ({ limit = 3, timeout = 5000, toastManager = stackedToastManager, ...props }) => {
+const ToastProvider: React.FC<ToastProviderProps> = ({
+  limit = 3,
+  timeout = 5000,
+  toastManager = stackedToastManager,
+  ...props
+}) => {
   return (
-    <BaseToast.Provider
-      limit={limit}
-      timeout={timeout}
-      toastManager={toastManager}
-      {...props}
-    />
+    <BaseToast.Provider limit={limit} timeout={timeout} toastManager={toastManager} {...props} />
   )
 }
 
@@ -58,11 +58,9 @@ interface ToastPortalProps extends React.ComponentPropsWithoutRef<typeof BaseToa
   className?: string
 }
 
-const ToastPortal = React.forwardRef<HTMLDivElement, ToastPortalProps>(
-  ({ ...props }, ref) => {
-    return <BaseToast.Portal ref={ref} {...props} />
-  }
-)
+const ToastPortal = React.forwardRef<HTMLDivElement, ToastPortalProps>(({ ...props }, ref) => {
+  return <BaseToast.Portal ref={ref} {...props} />
+})
 
 ToastPortal.displayName = 'Toast.Portal'
 
@@ -122,7 +120,8 @@ const ToastRoot = React.forwardRef<HTMLDivElement, ToastRootProps>(
         )}
         style={{
           zIndex: 'calc(1000 - var(--toast-index))',
-          transform: 'scale(1 - calc(0.1 * var(--toast-index))) translateX(var(--toast-swipe-movement-x)) translateY(calc(var(--toast-swipe-movement-y) + (var(--toast-index) * -20%)))',
+          transform:
+            'scale(1 - calc(0.1 * var(--toast-index))) translateX(var(--toast-swipe-movement-x)) translateY(calc(var(--toast-swipe-movement-y) + (var(--toast-index) * -20%)))',
         }}
         {...props}
       />
@@ -165,10 +164,7 @@ const ToastTitle = React.forwardRef<HTMLHeadingElement, ToastTitleProps>(
     return (
       <BaseToast.Title
         ref={ref}
-        className={cn(
-          'text-sm font-semibold text-grey-900 dark:text-grey-100',
-          className
-        )}
+        className={cn('text-sm font-semibold text-grey-900 dark:text-grey-100', className)}
         {...props}
       />
     )
@@ -178,7 +174,9 @@ const ToastTitle = React.forwardRef<HTMLHeadingElement, ToastTitleProps>(
 ToastTitle.displayName = 'Toast.Title'
 
 // Description
-interface ToastDescriptionProps extends React.ComponentPropsWithoutRef<typeof BaseToast.Description> {
+interface ToastDescriptionProps extends React.ComponentPropsWithoutRef<
+  typeof BaseToast.Description
+> {
   className?: string
 }
 
@@ -187,10 +185,7 @@ const ToastDescription = React.forwardRef<HTMLParagraphElement, ToastDescription
     return (
       <BaseToast.Description
         ref={ref}
-        className={cn(
-          'text-sm text-grey-700 dark:text-grey-300 opacity-90',
-          className
-        )}
+        className={cn('text-sm text-grey-700 dark:text-grey-300 opacity-90', className)}
         {...props}
       />
     )

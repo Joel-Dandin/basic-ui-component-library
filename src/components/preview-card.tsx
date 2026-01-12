@@ -1,16 +1,16 @@
 /**
  * PreviewCard Component
- * 
+ *
  * A popup that appears when a link is hovered, showing a preview, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Hover activation with delay
  * - Keyboard accessible
  * - Positioned against trigger
  * - Arrow indicator
  * - WCAG 2.1 AA compliant
- * 
+ *
  * @example
  * ```tsx
  * <PreviewCard.Root>
@@ -30,23 +30,25 @@
  * ```
  */
 
-import * as React from 'react'
 import { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card'
+import * as React from 'react'
 import { cn } from '../lib/utils'
 
 // Root
-interface PreviewCardRootProps extends React.ComponentPropsWithoutRef<typeof BasePreviewCard.Root> {}
+interface PreviewCardRootProps extends React.ComponentPropsWithoutRef<
+  typeof BasePreviewCard.Root
+> {}
 
-const PreviewCardRoot = React.forwardRef<HTMLDivElement, PreviewCardRootProps>(
-  (props, _ref) => {
-    return <BasePreviewCard.Root {...props} />
-  }
-)
+const PreviewCardRoot = React.forwardRef<HTMLDivElement, PreviewCardRootProps>((props, _ref) => {
+  return <BasePreviewCard.Root {...props} />
+})
 
 PreviewCardRoot.displayName = 'PreviewCard.Root'
 
 // Trigger
-interface PreviewCardTriggerProps extends React.ComponentPropsWithoutRef<typeof BasePreviewCard.Trigger> {
+interface PreviewCardTriggerProps extends React.ComponentPropsWithoutRef<
+  typeof BasePreviewCard.Trigger
+> {
   className?: string
 }
 
@@ -72,7 +74,9 @@ const PreviewCardTrigger = React.forwardRef<HTMLAnchorElement, PreviewCardTrigge
 PreviewCardTrigger.displayName = 'PreviewCard.Trigger'
 
 // Portal
-interface PreviewCardPortalProps extends React.ComponentPropsWithoutRef<typeof BasePreviewCard.Portal> {}
+interface PreviewCardPortalProps extends React.ComponentPropsWithoutRef<
+  typeof BasePreviewCard.Portal
+> {}
 
 const PreviewCardPortal = React.forwardRef<HTMLDivElement, PreviewCardPortalProps>(
   (props, _ref) => {
@@ -83,7 +87,9 @@ const PreviewCardPortal = React.forwardRef<HTMLDivElement, PreviewCardPortalProp
 PreviewCardPortal.displayName = 'PreviewCard.Portal'
 
 // Backdrop
-interface PreviewCardBackdropProps extends React.ComponentPropsWithoutRef<typeof BasePreviewCard.Backdrop> {
+interface PreviewCardBackdropProps extends React.ComponentPropsWithoutRef<
+  typeof BasePreviewCard.Backdrop
+> {
   className?: string
 }
 
@@ -102,7 +108,9 @@ const PreviewCardBackdrop = React.forwardRef<HTMLDivElement, PreviewCardBackdrop
 PreviewCardBackdrop.displayName = 'PreviewCard.Backdrop'
 
 // Positioner
-interface PreviewCardPositionerProps extends React.ComponentPropsWithoutRef<typeof BasePreviewCard.Positioner> {
+interface PreviewCardPositionerProps extends React.ComponentPropsWithoutRef<
+  typeof BasePreviewCard.Positioner
+> {
   className?: string
 }
 
@@ -124,7 +132,9 @@ const PreviewCardPositioner = React.forwardRef<HTMLDivElement, PreviewCardPositi
 PreviewCardPositioner.displayName = 'PreviewCard.Positioner'
 
 // Popup
-interface PreviewCardPopupProps extends React.ComponentPropsWithoutRef<typeof BasePreviewCard.Popup> {
+interface PreviewCardPopupProps extends React.ComponentPropsWithoutRef<
+  typeof BasePreviewCard.Popup
+> {
   className?: string
 }
 
@@ -151,7 +161,9 @@ const PreviewCardPopup = React.forwardRef<HTMLDivElement, PreviewCardPopupProps>
 PreviewCardPopup.displayName = 'PreviewCard.Popup'
 
 // Arrow
-interface PreviewCardArrowProps extends React.ComponentPropsWithoutRef<typeof BasePreviewCard.Arrow> {
+interface PreviewCardArrowProps extends React.ComponentPropsWithoutRef<
+  typeof BasePreviewCard.Arrow
+> {
   className?: string
 }
 

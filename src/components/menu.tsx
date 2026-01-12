@@ -1,9 +1,9 @@
 /**
  * Menu Component
- * 
+ *
  * A dropdown menu with keyboard navigation, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Keyboard navigation (Arrow keys, Home, End, Enter, Space)
  * - Checkbox and radio items
@@ -11,7 +11,7 @@
  * - Item grouping with labels
  * - WCAG 2.1 AA compliant
  * - Focus management
- * 
+ *
  * @example
  * ```tsx
  * <Menu.Root>
@@ -30,10 +30,10 @@
  * ```
  */
 
-import * as React from 'react'
 import { Menu as BaseMenu } from '@base-ui/react/menu'
-import { cn } from '../lib/utils'
 import { Check, ChevronRight, Circle } from 'lucide-react'
+import * as React from 'react'
+import { cn } from '../lib/utils'
 
 // Root
 interface MenuRootProps extends BaseMenu.Root.Props {}
@@ -134,12 +134,12 @@ const MenuPopup = React.forwardRef<HTMLDivElement, MenuPopupProps>(
           'bg-brand-white dark:bg-grey-900',
           'border border-grey-300 dark:border-grey-700',
           'p-1',
-          
+
           // Animation states
           'data-[starting-style]:opacity-0 data-[starting-style]:scale-95',
           'data-[ending-style]:opacity-0 data-[ending-style]:scale-95',
           'transition-all duration-200 origin-[var(--transform-origin)]',
-          
+
           className
         )}
         {...props}
@@ -155,38 +155,38 @@ interface MenuItemProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.I
   className?: string
 }
 
-const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(
-  ({ className, ...props }, ref) => {
-    return (
-      <BaseMenu.Item
-        ref={ref}
-        className={cn(
-          'relative flex items-center gap-2',
-          'px-3 py-2 rounded-sm',
-          'text-sm text-grey-900 dark:text-grey-100',
-          'cursor-pointer select-none outline-none',
-          
-          // Hover and highlight states
-          'data-[highlighted]:bg-grey-100 dark:data-[highlighted]:bg-grey-800',
-          
-          // Disabled state
-          'data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed data-[disabled]:pointer-events-none',
-          
-          // Transitions
-          'transition-colors duration-100',
-          
-          className
-        )}
-        {...props}
-      />
-    )
-  }
-)
+const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(({ className, ...props }, ref) => {
+  return (
+    <BaseMenu.Item
+      ref={ref}
+      className={cn(
+        'relative flex items-center gap-2',
+        'px-3 py-2 rounded-sm',
+        'text-sm text-grey-900 dark:text-grey-100',
+        'cursor-pointer select-none outline-none',
+
+        // Hover and highlight states
+        'data-[highlighted]:bg-grey-100 dark:data-[highlighted]:bg-grey-800',
+
+        // Disabled state
+        'data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed data-[disabled]:pointer-events-none',
+
+        // Transitions
+        'transition-colors duration-100',
+
+        className
+      )}
+      {...props}
+    />
+  )
+})
 
 MenuItem.displayName = 'Menu.Item'
 
 // CheckboxItem
-interface MenuCheckboxItemProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.CheckboxItem> {
+interface MenuCheckboxItemProps extends React.ComponentPropsWithoutRef<
+  typeof BaseMenu.CheckboxItem
+> {
   className?: string
 }
 
@@ -207,9 +207,7 @@ const MenuCheckboxItem = React.forwardRef<HTMLDivElement, MenuCheckboxItemProps>
         )}
         {...props}
       >
-        <BaseMenu.CheckboxItemIndicator
-          className="absolute left-2 inline-flex items-center justify-center"
-        >
+        <BaseMenu.CheckboxItemIndicator className="absolute left-2 inline-flex items-center justify-center">
           <Check className="w-4 h-4 text-brand-accent" />
         </BaseMenu.CheckboxItemIndicator>
         {children}
@@ -227,13 +225,7 @@ interface MenuRadioGroupProps extends React.ComponentPropsWithoutRef<typeof Base
 
 const MenuRadioGroup = React.forwardRef<HTMLDivElement, MenuRadioGroupProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseMenu.RadioGroup
-        ref={ref}
-        className={cn('', className)}
-        {...props}
-      />
-    )
+    return <BaseMenu.RadioGroup ref={ref} className={cn('', className)} {...props} />
   }
 )
 
@@ -261,9 +253,7 @@ const MenuRadioItem = React.forwardRef<HTMLDivElement, MenuRadioItemProps>(
         )}
         {...props}
       >
-        <BaseMenu.RadioItemIndicator
-          className="absolute left-2 inline-flex items-center justify-center"
-        >
+        <BaseMenu.RadioItemIndicator className="absolute left-2 inline-flex items-center justify-center">
           <Circle className="w-3 h-3 fill-brand-accent text-brand-accent" />
         </BaseMenu.RadioItemIndicator>
         {children}
@@ -281,13 +271,7 @@ interface MenuGroupProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.
 
 const MenuGroup = React.forwardRef<HTMLDivElement, MenuGroupProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseMenu.Group
-        ref={ref}
-        className={cn('py-1', className)}
-        {...props}
-      />
-    )
+    return <BaseMenu.Group ref={ref} className={cn('py-1', className)} {...props} />
   }
 )
 
@@ -327,10 +311,7 @@ const MenuSeparator = React.forwardRef<HTMLDivElement, MenuSeparatorProps>(
     return (
       <BaseMenu.Separator
         ref={ref}
-        className={cn(
-          'my-1 h-px bg-grey-200 dark:bg-grey-700',
-          className
-        )}
+        className={cn('my-1 h-px bg-grey-200 dark:bg-grey-700', className)}
         {...props}
       />
     )
@@ -349,7 +330,9 @@ const MenuSubmenuRoot: React.FC<MenuSubmenuRootProps> = (props) => {
 MenuSubmenuRoot.displayName = 'Menu.SubmenuRoot'
 
 // SubmenuTrigger
-interface MenuSubmenuTriggerProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.SubmenuTrigger> {
+interface MenuSubmenuTriggerProps extends React.ComponentPropsWithoutRef<
+  typeof BaseMenu.SubmenuTrigger
+> {
   className?: string
 }
 

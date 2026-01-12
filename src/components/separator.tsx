@@ -1,16 +1,16 @@
-import * as React from 'react'
 import { Separator as BaseSeparator } from '@base-ui/react/separator'
+import * as React from 'react'
 import { cn } from '@/lib/utils'
 
 /**
  * Separator component built with Base UI for accessibility
  * Implements Arcadia design system dividers
- * 
+ *
  * Features:
  * - Screen reader accessible
  * - Horizontal and vertical orientations
  * - Decorative or semantic (default)
- * 
+ *
  * @example
  * ```tsx
  * <Separator />
@@ -19,8 +19,10 @@ import { cn } from '@/lib/utils'
  * ```
  */
 
-export interface SeparatorProps
-  extends Omit<React.ComponentPropsWithoutRef<typeof BaseSeparator>, 'orientation'> {
+export interface SeparatorProps extends Omit<
+  React.ComponentPropsWithoutRef<typeof BaseSeparator>,
+  'orientation'
+> {
   orientation?: 'horizontal' | 'vertical'
   className?: string
 }

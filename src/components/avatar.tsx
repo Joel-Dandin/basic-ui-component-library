@@ -1,16 +1,16 @@
 /**
  * Avatar Component
- * 
+ *
  * Displays a user's profile picture, initials, or fallback icon, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Automatic fallback on image load error
  * - Support for initials or custom fallback
  * - Configurable sizes
  * - WCAG 2.1 AA compliant
  * - Proper image loading states
- * 
+ *
  * @example
  * ```tsx
  * <Avatar.Root>
@@ -20,10 +20,10 @@
  * ```
  */
 
-import * as React from 'react'
 import { Avatar as BaseAvatar } from '@base-ui/react/avatar'
-import { cn } from '../lib/utils'
 import { cva, type VariantProps } from 'class-variance-authority'
+import * as React from 'react'
+import { cn } from '../lib/utils'
 
 const avatarVariants = cva(
   [
@@ -49,17 +49,14 @@ const avatarVariants = cva(
 
 // Root
 interface AvatarRootProps
-  extends React.ComponentPropsWithoutRef<typeof BaseAvatar.Root>,
+  extends
+    React.ComponentPropsWithoutRef<typeof BaseAvatar.Root>,
     VariantProps<typeof avatarVariants> {}
 
 const AvatarRoot = React.forwardRef<HTMLSpanElement, AvatarRootProps>(
   ({ className, size, ...props }, ref) => {
     return (
-      <BaseAvatar.Root
-        ref={ref}
-        className={cn(avatarVariants({ size }), className)}
-        {...props}
-      />
+      <BaseAvatar.Root ref={ref} className={cn(avatarVariants({ size }), className)} {...props} />
     )
   }
 )

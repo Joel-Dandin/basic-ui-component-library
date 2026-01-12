@@ -1,9 +1,9 @@
 /**
  * Combobox Component
- * 
+ *
  * An input combined with a list of predefined items to select, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Single and multiple selection
  * - Async search support
@@ -11,7 +11,7 @@
  * - Chip display for multiple selections
  * - Virtualization support
  * - WCAG 2.1 AA compliant
- * 
+ *
  * @example
  * ```tsx
  * <Combobox.Root items={fruits}>
@@ -37,30 +37,26 @@
  * ```
  */
 
-import * as React from 'react'
 import { Combobox as BaseCombobox } from '@base-ui/react/combobox'
 import { Check, ChevronDown, X } from 'lucide-react'
+import * as React from 'react'
 import { cn } from '../lib/utils'
 
 // Root
 interface ComboboxRootProps extends React.ComponentPropsWithoutRef<typeof BaseCombobox.Root> {}
 
-const ComboboxRoot = React.forwardRef<HTMLDivElement, ComboboxRootProps>(
-  (props, _ref) => {
-    return <BaseCombobox.Root {...props} />
-  }
-)
+const ComboboxRoot = React.forwardRef<HTMLDivElement, ComboboxRootProps>((props, _ref) => {
+  return <BaseCombobox.Root {...props} />
+})
 
 ComboboxRoot.displayName = 'Combobox.Root'
 
 // Value
 interface ComboboxValueProps extends React.ComponentPropsWithoutRef<typeof BaseCombobox.Value> {}
 
-const ComboboxValue = React.forwardRef<HTMLDivElement, ComboboxValueProps>(
-  (props, _ref) => {
-    return <BaseCombobox.Value {...props} />
-  }
-)
+const ComboboxValue = React.forwardRef<HTMLDivElement, ComboboxValueProps>((props, _ref) => {
+  return <BaseCombobox.Value {...props} />
+})
 
 ComboboxValue.displayName = 'Combobox.Value'
 
@@ -132,11 +128,7 @@ interface ComboboxIconProps extends React.ComponentPropsWithoutRef<typeof BaseCo
 const ComboboxIcon = React.forwardRef<HTMLDivElement, ComboboxIconProps>(
   ({ className, children, ...props }, ref) => {
     return (
-      <BaseCombobox.Icon
-        ref={ref}
-        className={cn('ml-2', className)}
-        {...props}
-      >
+      <BaseCombobox.Icon ref={ref} className={cn('ml-2', className)} {...props}>
         {children || <ChevronDown className="h-4 w-4" />}
       </BaseCombobox.Icon>
     )
@@ -220,7 +212,9 @@ const ComboboxChip = React.forwardRef<HTMLDivElement, ComboboxChipProps>(
 ComboboxChip.displayName = 'Combobox.Chip'
 
 // ChipRemove
-interface ComboboxChipRemoveProps extends React.ComponentPropsWithoutRef<typeof BaseCombobox.ChipRemove> {
+interface ComboboxChipRemoveProps extends React.ComponentPropsWithoutRef<
+  typeof BaseCombobox.ChipRemove
+> {
   className?: string
 }
 
@@ -253,13 +247,7 @@ interface ComboboxListProps extends React.ComponentPropsWithoutRef<typeof BaseCo
 
 const ComboboxList = React.forwardRef<HTMLDivElement, ComboboxListProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseCombobox.List
-        ref={ref}
-        className={cn('p-1', className)}
-        {...props}
-      />
-    )
+    return <BaseCombobox.List ref={ref} className={cn('p-1', className)} {...props} />
   }
 )
 
@@ -268,27 +256,23 @@ ComboboxList.displayName = 'Combobox.List'
 // Portal
 interface ComboboxPortalProps extends React.ComponentPropsWithoutRef<typeof BaseCombobox.Portal> {}
 
-const ComboboxPortal = React.forwardRef<HTMLDivElement, ComboboxPortalProps>(
-  (props, _ref) => {
-    return <BaseCombobox.Portal {...props} />
-  }
-)
+const ComboboxPortal = React.forwardRef<HTMLDivElement, ComboboxPortalProps>((props, _ref) => {
+  return <BaseCombobox.Portal {...props} />
+})
 
 ComboboxPortal.displayName = 'Combobox.Portal'
 
 // Backdrop
-interface ComboboxBackdropProps extends React.ComponentPropsWithoutRef<typeof BaseCombobox.Backdrop> {
+interface ComboboxBackdropProps extends React.ComponentPropsWithoutRef<
+  typeof BaseCombobox.Backdrop
+> {
   className?: string
 }
 
 const ComboboxBackdrop = React.forwardRef<HTMLDivElement, ComboboxBackdropProps>(
   ({ className, ...props }, ref) => {
     return (
-      <BaseCombobox.Backdrop
-        ref={ref}
-        className={cn('fixed inset-0 z-40', className)}
-        {...props}
-      />
+      <BaseCombobox.Backdrop ref={ref} className={cn('fixed inset-0 z-40', className)} {...props} />
     )
   }
 )
@@ -296,7 +280,9 @@ const ComboboxBackdrop = React.forwardRef<HTMLDivElement, ComboboxBackdropProps>
 ComboboxBackdrop.displayName = 'Combobox.Backdrop'
 
 // Positioner
-interface ComboboxPositionerProps extends React.ComponentPropsWithoutRef<typeof BaseCombobox.Positioner> {
+interface ComboboxPositionerProps extends React.ComponentPropsWithoutRef<
+  typeof BaseCombobox.Positioner
+> {
   className?: string
 }
 
@@ -406,7 +392,9 @@ const ComboboxEmpty = React.forwardRef<HTMLDivElement, ComboboxEmptyProps>(
 ComboboxEmpty.displayName = 'Combobox.Empty'
 
 // Collection
-interface ComboboxCollectionProps extends React.ComponentPropsWithoutRef<typeof BaseCombobox.Collection> {}
+interface ComboboxCollectionProps extends React.ComponentPropsWithoutRef<
+  typeof BaseCombobox.Collection
+> {}
 
 const ComboboxCollection = React.forwardRef<HTMLDivElement, ComboboxCollectionProps>(
   (props, _ref) => {
@@ -423,13 +411,7 @@ interface ComboboxRowProps extends React.ComponentPropsWithoutRef<typeof BaseCom
 
 const ComboboxRow = React.forwardRef<HTMLDivElement, ComboboxRowProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseCombobox.Row
-        ref={ref}
-        className={cn('flex gap-1', className)}
-        {...props}
-      />
-    )
+    return <BaseCombobox.Row ref={ref} className={cn('flex gap-1', className)} {...props} />
   }
 )
 
@@ -463,7 +445,9 @@ const ComboboxItem = React.forwardRef<HTMLDivElement, ComboboxItemProps>(
 ComboboxItem.displayName = 'Combobox.Item'
 
 // ItemIndicator
-interface ComboboxItemIndicatorProps extends React.ComponentPropsWithoutRef<typeof BaseCombobox.ItemIndicator> {
+interface ComboboxItemIndicatorProps extends React.ComponentPropsWithoutRef<
+  typeof BaseCombobox.ItemIndicator
+> {
   className?: string
 }
 
@@ -490,20 +474,16 @@ interface ComboboxGroupProps extends React.ComponentPropsWithoutRef<typeof BaseC
 
 const ComboboxGroup = React.forwardRef<HTMLDivElement, ComboboxGroupProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseCombobox.Group
-        ref={ref}
-        className={cn('py-1', className)}
-        {...props}
-      />
-    )
+    return <BaseCombobox.Group ref={ref} className={cn('py-1', className)} {...props} />
   }
 )
 
 ComboboxGroup.displayName = 'Combobox.Group'
 
 // GroupLabel
-interface ComboboxGroupLabelProps extends React.ComponentPropsWithoutRef<typeof BaseCombobox.GroupLabel> {
+interface ComboboxGroupLabelProps extends React.ComponentPropsWithoutRef<
+  typeof BaseCombobox.GroupLabel
+> {
   className?: string
 }
 
@@ -526,7 +506,9 @@ const ComboboxGroupLabel = React.forwardRef<HTMLDivElement, ComboboxGroupLabelPr
 ComboboxGroupLabel.displayName = 'Combobox.GroupLabel'
 
 // Separator
-interface ComboboxSeparatorProps extends React.ComponentPropsWithoutRef<typeof BaseCombobox.Separator> {
+interface ComboboxSeparatorProps extends React.ComponentPropsWithoutRef<
+  typeof BaseCombobox.Separator
+> {
   className?: string
 }
 
@@ -535,10 +517,7 @@ const ComboboxSeparator = React.forwardRef<HTMLDivElement, ComboboxSeparatorProp
     return (
       <BaseCombobox.Separator
         ref={ref}
-        className={cn(
-          '-mx-1 my-1 h-px bg-grey-200 dark:bg-grey-800',
-          className
-        )}
+        className={cn('-mx-1 my-1 h-px bg-grey-200 dark:bg-grey-800', className)}
         {...props}
       />
     )

@@ -1,6 +1,6 @@
-import * as React from 'react'
 import { Button as BaseButton } from '@base-ui/react/button'
 import { cva, type VariantProps } from 'class-variance-authority'
+import * as React from 'react'
 import { cn } from '@/lib/utils'
 
 /**
@@ -36,21 +36,20 @@ const buttonVariants = cva(
 )
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean
 }
 
 /**
  * Button component built with Base UI for accessibility
  * Implements Arcadia design system button specifications
- * 
+ *
  * @example
  * ```tsx
  * <Button variant="primary" size="md">
  *   Click me
  * </Button>
- * 
+ *
  * <Button variant="secondary" disabled>
  *   Disabled
  * </Button>

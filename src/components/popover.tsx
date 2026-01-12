@@ -1,9 +1,9 @@
 /**
  * Popover Component
- * 
+ *
  * An accessible popup anchored to a trigger element, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Controlled and uncontrolled modes
  * - Keyboard navigation (Escape to close)
@@ -12,7 +12,7 @@
  * - WCAG 2.1 AA compliant
  * - Support for hover triggers
  * - Optional backdrop overlay
- * 
+ *
  * @example
  * ```tsx
  * <Popover.Root>
@@ -32,10 +32,10 @@
  * ```
  */
 
-import * as React from 'react'
 import { Popover as BasePopover } from '@base-ui/react/popover'
-import { cn } from '../lib/utils'
 import { X } from 'lucide-react'
+import * as React from 'react'
+import { cn } from '../lib/utils'
 
 // Root
 interface PopoverRootProps extends BasePopover.Root.Props {}
@@ -102,7 +102,9 @@ const PopoverPortal = BasePopover.Portal
 PopoverPortal.displayName = 'Popover.Portal'
 
 // Positioner
-interface PopoverPositionerProps extends React.ComponentPropsWithoutRef<typeof BasePopover.Positioner> {
+interface PopoverPositionerProps extends React.ComponentPropsWithoutRef<
+  typeof BasePopover.Positioner
+> {
   className?: string
 }
 
@@ -137,12 +139,12 @@ const PopoverPopup = React.forwardRef<HTMLDivElement, PopoverPopupProps>(
           'bg-brand-white dark:bg-grey-900',
           'border border-grey-300 dark:border-grey-700',
           'p-4',
-          
+
           // Animation states
           'data-[starting-style]:opacity-0 data-[starting-style]:scale-95',
           'data-[ending-style]:opacity-0 data-[ending-style]:scale-95',
           'transition-all duration-200 origin-[var(--transform-origin)]',
-          
+
           className
         )}
         {...props}
@@ -193,11 +195,7 @@ const PopoverTitle = React.forwardRef<HTMLHeadingElement, PopoverTitleProps>(
     return (
       <BasePopover.Title
         ref={ref}
-        className={cn(
-          'text-lg font-semibold text-grey-900 dark:text-grey-100',
-          'mb-2',
-          className
-        )}
+        className={cn('text-lg font-semibold text-grey-900 dark:text-grey-100', 'mb-2', className)}
         {...props}
       />
     )
@@ -207,7 +205,9 @@ const PopoverTitle = React.forwardRef<HTMLHeadingElement, PopoverTitleProps>(
 PopoverTitle.displayName = 'Popover.Title'
 
 // Description
-interface PopoverDescriptionProps extends React.ComponentPropsWithoutRef<typeof BasePopover.Description> {
+interface PopoverDescriptionProps extends React.ComponentPropsWithoutRef<
+  typeof BasePopover.Description
+> {
   className?: string
 }
 
@@ -216,11 +216,7 @@ const PopoverDescription = React.forwardRef<HTMLParagraphElement, PopoverDescrip
     return (
       <BasePopover.Description
         ref={ref}
-        className={cn(
-          'text-sm text-grey-700 dark:text-grey-300',
-          'mb-4',
-          className
-        )}
+        className={cn('text-sm text-grey-700 dark:text-grey-300', 'mb-4', className)}
         {...props}
       />
     )
@@ -300,13 +296,7 @@ interface PopoverViewportProps extends React.ComponentPropsWithoutRef<typeof Bas
 
 const PopoverViewport = React.forwardRef<HTMLDivElement, PopoverViewportProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BasePopover.Viewport
-        ref={ref}
-        className={cn('relative', className)}
-        {...props}
-      />
-    )
+    return <BasePopover.Viewport ref={ref} className={cn('relative', className)} {...props} />
   }
 )
 

@@ -1,9 +1,9 @@
 /**
  * Accordion Component
- * 
+ *
  * A set of collapsible panels with headings, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Single or multiple panels open at once
  * - Keyboard navigation (Arrow keys, Home, End, Space, Enter)
@@ -11,7 +11,7 @@
  * - WCAG 2.1 AA compliant
  * - Proper ARIA attributes
  * - Flexible content structure
- * 
+ *
  * @example
  * ```tsx
  * <Accordion.Root defaultValue={['item-1']}>
@@ -29,10 +29,10 @@
  * ```
  */
 
-import * as React from 'react'
 import { Accordion as BaseAccordion } from '@base-ui/react/accordion'
-import { cn } from '../lib/utils'
 import { ChevronDown } from 'lucide-react'
+import * as React from 'react'
+import { cn } from '../lib/utils'
 
 // Root
 interface AccordionRootProps extends React.ComponentPropsWithoutRef<typeof BaseAccordion.Root> {
@@ -69,11 +69,7 @@ const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(
     return (
       <BaseAccordion.Item
         ref={ref}
-        className={cn(
-          'group',
-          'data-[disabled]:opacity-50',
-          className
-        )}
+        className={cn('group', 'data-[disabled]:opacity-50', className)}
         {...props}
       />
     )
@@ -89,20 +85,16 @@ interface AccordionHeaderProps extends React.ComponentPropsWithoutRef<typeof Bas
 
 const AccordionHeader = React.forwardRef<HTMLHeadingElement, AccordionHeaderProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseAccordion.Header
-        ref={ref}
-        className={cn('flex', className)}
-        {...props}
-      />
-    )
+    return <BaseAccordion.Header ref={ref} className={cn('flex', className)} {...props} />
   }
 )
 
 AccordionHeader.displayName = 'Accordion.Header'
 
 // Trigger
-interface AccordionTriggerProps extends React.ComponentPropsWithoutRef<typeof BaseAccordion.Trigger> {
+interface AccordionTriggerProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAccordion.Trigger
+> {
   className?: string
   showIcon?: boolean
 }
@@ -118,20 +110,20 @@ const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerPro
           'text-left text-sm font-medium',
           'text-grey-900 dark:text-grey-100',
           'bg-brand-white dark:bg-grey-900',
-          
+
           // Hover states
           'hover:bg-grey-50 dark:hover:bg-grey-800',
-          
+
           // Focus states
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-inset',
-          
+
           // Disabled states
           'disabled:opacity-50 disabled:cursor-not-allowed',
           'data-[disabled]:cursor-not-allowed',
-          
+
           // Transitions
           'transition-colors duration-150',
-          
+
           className
         )}
         {...props}
@@ -167,12 +159,12 @@ const AccordionPanel = React.forwardRef<HTMLDivElement, AccordionPanelProps>(
         className={cn(
           'overflow-hidden',
           'text-sm text-grey-700 dark:text-grey-300',
-          
+
           // Animation states
           'data-[starting-style]:h-0 data-[ending-style]:h-0',
           'data-[open]:h-[var(--accordion-panel-height)]',
           'transition-[height] duration-200 ease-out',
-          
+
           className
         )}
         {...props}

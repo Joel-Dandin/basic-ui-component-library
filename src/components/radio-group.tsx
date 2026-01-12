@@ -1,18 +1,18 @@
-import * as React from 'react'
 import { Radio as BaseRadio } from '@base-ui/react/radio'
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
 import { Circle } from 'lucide-react'
+import * as React from 'react'
 import { cn } from '@/lib/utils'
 
 /**
  * RadioGroup component built with Base UI for accessibility
  * Provides shared state to a series of radio buttons
- * 
+ *
  * Features:
  * - Keyboard accessible (Arrow keys for navigation)
  * - Screen reader support
  * - Focus visible indicators
- * 
+ *
  * @example
  * ```tsx
  * <RadioGroup value={value} onValueChange={setValue}>
@@ -26,7 +26,10 @@ import { cn } from '@/lib/utils'
  * ```
  */
 
-export interface RadioGroupProps extends Omit<React.ComponentPropsWithoutRef<typeof BaseRadioGroup>, 'onValueChange'> {
+export interface RadioGroupProps extends Omit<
+  React.ComponentPropsWithoutRef<typeof BaseRadioGroup>,
+  'onValueChange'
+> {
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
@@ -51,7 +54,10 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
 )
 RadioGroup.displayName = 'RadioGroup'
 
-export interface RadioGroupItemProps extends Omit<React.ComponentPropsWithoutRef<typeof BaseRadio.Root>, 'value'> {
+export interface RadioGroupItemProps extends Omit<
+  React.ComponentPropsWithoutRef<typeof BaseRadio.Root>,
+  'value'
+> {
   value: string
   id?: string
   disabled?: boolean
@@ -84,11 +90,7 @@ const RadioGroupItem = React.forwardRef<HTMLSpanElement, RadioGroupItemProps>(
           )}
           {...props}
         >
-          <BaseRadio.Indicator
-            className={cn(
-              'flex items-center justify-center text-brand-white'
-            )}
-          >
+          <BaseRadio.Indicator className={cn('flex items-center justify-center text-brand-white')}>
             <Circle className="h-2.5 w-2.5 fill-current" />
           </BaseRadio.Indicator>
         </BaseRadio.Root>

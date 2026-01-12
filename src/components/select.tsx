@@ -1,9 +1,9 @@
 /**
  * Select Component
- * 
+ *
  * A dropdown select component following the Arcadia Atelier design system principles.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Single and multiple selection modes
  * - Keyboard navigation (Arrow keys, Home, End, Enter, Space)
@@ -11,7 +11,7 @@
  * - Custom item rendering with icons
  * - WCAG 2.1 AA compliant
  * - Support for item groups and separators
- * 
+ *
  * @example
  * ```tsx
  * <Select.Root value={value} onValueChange={setValue}>
@@ -39,14 +39,14 @@
  * ```
  */
 
-import * as React from 'react'
 import { Select as BaseSelect } from '@base-ui/react/select'
-import { cn } from '../lib/utils'
 import { Check, ChevronDown } from 'lucide-react'
+import * as React from 'react'
+import { cn } from '../lib/utils'
 
 // Root
-interface SelectRootProps<Value, Multiple extends boolean | undefined = false>
-  extends BaseSelect.Root.Props<Value, Multiple> {}
+interface SelectRootProps<Value, Multiple extends boolean | undefined = false> extends BaseSelect
+  .Root.Props<Value, Multiple> {}
 
 function SelectRoot<Value, Multiple extends boolean | undefined = false>(
   props: SelectRootProps<Value, Multiple>
@@ -73,27 +73,27 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
           'bg-brand-white dark:bg-grey-900',
           'border border-grey-300 dark:border-grey-700',
           'text-sm font-medium text-grey-900 dark:text-grey-100',
-          
+
           // Focus states
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2',
           'dark:focus-visible:ring-offset-grey-900',
-          
+
           // Hover states
           'hover:border-grey-400 dark:hover:border-grey-600',
-          
+
           // Active states
           'data-[pressed]:bg-grey-100 dark:data-[pressed]:bg-grey-800',
-          
+
           // Disabled states
           'disabled:opacity-50 disabled:cursor-not-allowed',
           'data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed',
-          
+
           // Open state
           'data-[popup-open]:border-brand-accent dark:data-[popup-open]:border-brand-accent',
-          
+
           // Transitions
           'transition-colors duration-150',
-          
+
           className
         )}
         {...props}
@@ -107,9 +107,13 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
 SelectTrigger.displayName = 'Select.Trigger'
 
 // Value
-interface SelectValueProps extends React.ComponentPropsWithoutRef<typeof BaseSelect.Value> {
+interface SelectValueProps extends Omit<
+  React.ComponentPropsWithoutRef<typeof BaseSelect.Value>,
+  'render' | 'children'
+> {
   className?: string
   placeholder?: string
+  children?: React.ReactNode | ((value: unknown) => React.ReactNode)
 }
 
 const SelectValue = React.forwardRef<HTMLSpanElement, SelectValueProps>(
@@ -122,11 +126,20 @@ const SelectValue = React.forwardRef<HTMLSpanElement, SelectValueProps>(
           'data-[placeholder]:text-grey-500 dark:data-[placeholder]:text-grey-400',
           className
         )}
-        placeholder={placeholder}
+        render={(value) => {
+          // Show placeholder when no value is selected
+          if (value == null && placeholder) {
+            return <span>{placeholder}</span>
+          }
+          // Support function children for custom rendering
+          if (typeof children === 'function') {
+            return <>{children(value)}</>
+          }
+          // Default to static children
+          return <>{children}</>
+        }}
         {...props}
-      >
-        {children}
-      </BaseSelect.Value>
+      />
     )
   }
 )
@@ -188,7 +201,9 @@ const SelectBackdrop = React.forwardRef<HTMLDivElement, SelectBackdropProps>(
 SelectBackdrop.displayName = 'Select.Backdrop'
 
 // Positioner
-interface SelectPositionerProps extends React.ComponentPropsWithoutRef<typeof BaseSelect.Positioner> {
+interface SelectPositionerProps extends React.ComponentPropsWithoutRef<
+  typeof BaseSelect.Positioner
+> {
   className?: string
 }
 
@@ -223,12 +238,12 @@ const SelectPopup = React.forwardRef<HTMLDivElement, SelectPopupProps>(
           'bg-brand-white dark:bg-grey-900',
           'border border-grey-300 dark:border-grey-700',
           'overflow-hidden',
-          
+
           // Animation states
           'data-[starting-style]:opacity-0 data-[starting-style]:scale-95',
           'data-[ending-style]:opacity-0 data-[ending-style]:scale-95',
           'transition-all duration-200 origin-[var(--transform-origin)]',
-          
+
           className
         )}
         {...props}
@@ -273,19 +288,19 @@ const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
           'px-3 py-2 rounded-sm',
           'text-sm text-grey-900 dark:text-grey-100',
           'cursor-pointer select-none outline-none',
-          
+
           // Hover and highlight states
           'data-[highlighted]:bg-grey-100 dark:data-[highlighted]:bg-grey-800',
-          
+
           // Selected state
           'data-[selected]:font-medium',
-          
+
           // Disabled state
           'data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed data-[disabled]:pointer-events-none',
-          
+
           // Transitions
           'transition-colors duration-100',
-          
+
           className
         )}
         {...props}
@@ -305,20 +320,16 @@ interface SelectItemTextProps extends React.ComponentPropsWithoutRef<typeof Base
 
 const SelectItemText = React.forwardRef<HTMLDivElement, SelectItemTextProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseSelect.ItemText
-        ref={ref}
-        className={cn('flex-1 truncate', className)}
-        {...props}
-      />
-    )
+    return <BaseSelect.ItemText ref={ref} className={cn('flex-1 truncate', className)} {...props} />
   }
 )
 
 SelectItemText.displayName = 'Select.ItemText'
 
 // ItemIndicator
-interface SelectItemIndicatorProps extends React.ComponentPropsWithoutRef<typeof BaseSelect.ItemIndicator> {
+interface SelectItemIndicatorProps extends React.ComponentPropsWithoutRef<
+  typeof BaseSelect.ItemIndicator
+> {
   className?: string
 }
 
@@ -327,10 +338,7 @@ const SelectItemIndicator = React.forwardRef<HTMLSpanElement, SelectItemIndicato
     return (
       <BaseSelect.ItemIndicator
         ref={ref}
-        className={cn(
-          'flex items-center justify-center text-brand-accent',
-          className
-        )}
+        className={cn('flex items-center justify-center text-brand-accent', className)}
         {...props}
       >
         {children || <Check className="w-4 h-4" />}
@@ -348,20 +356,16 @@ interface SelectGroupProps extends React.ComponentPropsWithoutRef<typeof BaseSel
 
 const SelectGroup = React.forwardRef<HTMLDivElement, SelectGroupProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseSelect.Group
-        ref={ref}
-        className={cn('py-1', className)}
-        {...props}
-      />
-    )
+    return <BaseSelect.Group ref={ref} className={cn('py-1', className)} {...props} />
   }
 )
 
 SelectGroup.displayName = 'Select.Group'
 
 // GroupLabel
-interface SelectGroupLabelProps extends React.ComponentPropsWithoutRef<typeof BaseSelect.GroupLabel> {
+interface SelectGroupLabelProps extends React.ComponentPropsWithoutRef<
+  typeof BaseSelect.GroupLabel
+> {
   className?: string
 }
 
@@ -394,10 +398,7 @@ const SelectSeparator = React.forwardRef<HTMLDivElement, SelectSeparatorProps>(
     return (
       <BaseSelect.Separator
         ref={ref}
-        className={cn(
-          'my-1 h-px bg-grey-200 dark:bg-grey-700',
-          className
-        )}
+        className={cn('my-1 h-px bg-grey-200 dark:bg-grey-700', className)}
         {...props}
       />
     )

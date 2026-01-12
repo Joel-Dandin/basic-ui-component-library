@@ -1,9 +1,12 @@
-import * as React from 'react'
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox'
 import { Check, Minus } from 'lucide-react'
+import * as React from 'react'
 import { cn } from '@/lib/utils'
 
-export interface CheckboxProps extends Omit<React.ComponentPropsWithoutRef<typeof BaseCheckbox.Root>, 'checked' | 'onCheckedChange'> {
+export interface CheckboxProps extends Omit<
+  React.ComponentPropsWithoutRef<typeof BaseCheckbox.Root>,
+  'checked' | 'onCheckedChange'
+> {
   checked?: boolean | 'indeterminate'
   defaultChecked?: boolean
   onCheckedChange?: (checked: boolean | 'indeterminate') => void
@@ -18,40 +21,30 @@ export interface CheckboxProps extends Omit<React.ComponentPropsWithoutRef<typeo
 /**
  * Checkbox component built with Base UI for accessibility
  * Implements Arcadia design system with proper focus and keyboard support
- * 
+ *
  * Features:
  * - Keyboard accessible (Space to toggle)
  * - Screen reader support
  * - Focus visible indicators
  * - Indeterminate state support
  * - Smooth animations (respects prefers-reduced-motion)
- * 
+ *
  * @example
  * ```tsx
- * <Checkbox 
- *   checked={isChecked} 
+ * <Checkbox
+ *   checked={isChecked}
  *   onCheckedChange={setIsChecked}
  *   aria-label="Accept terms"
  * />
- * 
- * <Checkbox 
+ *
+ * <Checkbox
  *   checked="indeterminate"
  *   aria-label="Select all"
  * />
  * ```
  */
 const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
-  (
-    {
-      checked,
-      defaultChecked,
-      onCheckedChange,
-      disabled,
-      className,
-      ...props
-    },
-    ref
-  ) => {
+  ({ checked, defaultChecked, onCheckedChange, disabled, className, ...props }, ref) => {
     return (
       <BaseCheckbox.Root
         ref={ref}
@@ -77,11 +70,7 @@ const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
         )}
         {...props}
       >
-        <BaseCheckbox.Indicator
-          className={cn(
-            'flex items-center justify-center text-current'
-          )}
-        >
+        <BaseCheckbox.Indicator className={cn('flex items-center justify-center text-current')}>
           {checked === 'indeterminate' ? (
             <Minus className="h-3.5 w-3.5" strokeWidth={3} />
           ) : (

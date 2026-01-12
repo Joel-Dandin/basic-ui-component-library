@@ -1,9 +1,9 @@
 /**
  * Autocomplete Component
- * 
+ *
  * An input that suggests options as you type, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Async search support
  * - Inline autocomplete
@@ -11,7 +11,7 @@
  * - Fuzzy matching
  * - Virtualization support
  * - WCAG 2.1 AA compliant
- * 
+ *
  * @example
  * ```tsx
  * <Autocomplete.Root items={tags}>
@@ -33,24 +33,26 @@
  * ```
  */
 
-import * as React from 'react'
 import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
 import { ChevronDown, X } from 'lucide-react'
+import * as React from 'react'
 import { cn } from '../lib/utils'
 
 // Root
-interface AutocompleteRootProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Root> {}
+interface AutocompleteRootProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Root
+> {}
 
-const AutocompleteRoot = React.forwardRef<HTMLDivElement, AutocompleteRootProps>(
-  (props, _ref) => {
-    return <BaseAutocomplete.Root {...props} />
-  }
-)
+const AutocompleteRoot = React.forwardRef<HTMLDivElement, AutocompleteRootProps>((props, _ref) => {
+  return <BaseAutocomplete.Root {...props} />
+})
 
 AutocompleteRoot.displayName = 'Autocomplete.Root'
 
 // Value
-interface AutocompleteValueProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Value> {}
+interface AutocompleteValueProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Value
+> {}
 
 const AutocompleteValue = React.forwardRef<HTMLDivElement, AutocompleteValueProps>(
   (props, _ref) => {
@@ -61,7 +63,9 @@ const AutocompleteValue = React.forwardRef<HTMLDivElement, AutocompleteValueProp
 AutocompleteValue.displayName = 'Autocomplete.Value'
 
 // Input
-interface AutocompleteInputProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Input> {
+interface AutocompleteInputProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Input
+> {
   className?: string
 }
 
@@ -91,7 +95,9 @@ const AutocompleteInput = React.forwardRef<HTMLInputElement, AutocompleteInputPr
 AutocompleteInput.displayName = 'Autocomplete.Input'
 
 // Trigger
-interface AutocompleteTriggerProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Trigger> {
+interface AutocompleteTriggerProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Trigger
+> {
   className?: string
 }
 
@@ -121,18 +127,16 @@ const AutocompleteTrigger = React.forwardRef<HTMLButtonElement, AutocompleteTrig
 AutocompleteTrigger.displayName = 'Autocomplete.Trigger'
 
 // Icon
-interface AutocompleteIconProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Icon> {
+interface AutocompleteIconProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Icon
+> {
   className?: string
 }
 
 const AutocompleteIcon = React.forwardRef<HTMLDivElement, AutocompleteIconProps>(
   ({ className, children, ...props }, ref) => {
     return (
-      <BaseAutocomplete.Icon
-        ref={ref}
-        className={cn('ml-2', className)}
-        {...props}
-      >
+      <BaseAutocomplete.Icon ref={ref} className={cn('ml-2', className)} {...props}>
         {children || <ChevronDown className="h-4 w-4" />}
       </BaseAutocomplete.Icon>
     )
@@ -142,7 +146,9 @@ const AutocompleteIcon = React.forwardRef<HTMLDivElement, AutocompleteIconProps>
 AutocompleteIcon.displayName = 'Autocomplete.Icon'
 
 // Clear
-interface AutocompleteClearProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Clear> {
+interface AutocompleteClearProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Clear
+> {
   className?: string
 }
 
@@ -172,26 +178,24 @@ const AutocompleteClear = React.forwardRef<HTMLButtonElement, AutocompleteClearP
 AutocompleteClear.displayName = 'Autocomplete.Clear'
 
 // List
-interface AutocompleteListProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.List> {
+interface AutocompleteListProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.List
+> {
   className?: string
 }
 
 const AutocompleteList = React.forwardRef<HTMLDivElement, AutocompleteListProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseAutocomplete.List
-        ref={ref}
-        className={cn('p-1', className)}
-        {...props}
-      />
-    )
+    return <BaseAutocomplete.List ref={ref} className={cn('p-1', className)} {...props} />
   }
 )
 
 AutocompleteList.displayName = 'Autocomplete.List'
 
 // Portal
-interface AutocompletePortalProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Portal> {}
+interface AutocompletePortalProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Portal
+> {}
 
 const AutocompletePortal = React.forwardRef<HTMLDivElement, AutocompletePortalProps>(
   (props, _ref) => {
@@ -202,7 +206,9 @@ const AutocompletePortal = React.forwardRef<HTMLDivElement, AutocompletePortalPr
 AutocompletePortal.displayName = 'Autocomplete.Portal'
 
 // Backdrop
-interface AutocompleteBackdropProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Backdrop> {
+interface AutocompleteBackdropProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Backdrop
+> {
   className?: string
 }
 
@@ -221,7 +227,9 @@ const AutocompleteBackdrop = React.forwardRef<HTMLDivElement, AutocompleteBackdr
 AutocompleteBackdrop.displayName = 'Autocomplete.Backdrop'
 
 // Positioner
-interface AutocompletePositionerProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Positioner> {
+interface AutocompletePositionerProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Positioner
+> {
   className?: string
 }
 
@@ -243,7 +251,9 @@ const AutocompletePositioner = React.forwardRef<HTMLDivElement, AutocompletePosi
 AutocompletePositioner.displayName = 'Autocomplete.Positioner'
 
 // Popup
-interface AutocompletePopupProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Popup> {
+interface AutocompletePopupProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Popup
+> {
   className?: string
 }
 
@@ -270,7 +280,9 @@ const AutocompletePopup = React.forwardRef<HTMLDivElement, AutocompletePopupProp
 AutocompletePopup.displayName = 'Autocomplete.Popup'
 
 // Arrow
-interface AutocompleteArrowProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Arrow> {
+interface AutocompleteArrowProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Arrow
+> {
   className?: string
 }
 
@@ -293,7 +305,9 @@ const AutocompleteArrow = React.forwardRef<HTMLDivElement, AutocompleteArrowProp
 AutocompleteArrow.displayName = 'Autocomplete.Arrow'
 
 // Status
-interface AutocompleteStatusProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Status> {
+interface AutocompleteStatusProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Status
+> {
   className?: string
 }
 
@@ -312,7 +326,9 @@ const AutocompleteStatus = React.forwardRef<HTMLDivElement, AutocompleteStatusPr
 AutocompleteStatus.displayName = 'Autocomplete.Status'
 
 // Empty
-interface AutocompleteEmptyProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Empty> {
+interface AutocompleteEmptyProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Empty
+> {
   className?: string
 }
 
@@ -331,7 +347,9 @@ const AutocompleteEmpty = React.forwardRef<HTMLDivElement, AutocompleteEmptyProp
 AutocompleteEmpty.displayName = 'Autocomplete.Empty'
 
 // Collection
-interface AutocompleteCollectionProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Collection> {}
+interface AutocompleteCollectionProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Collection
+> {}
 
 const AutocompleteCollection = React.forwardRef<HTMLDivElement, AutocompleteCollectionProps>(
   (props, _ref) => {
@@ -348,20 +366,16 @@ interface AutocompleteRowProps extends React.ComponentPropsWithoutRef<typeof Bas
 
 const AutocompleteRow = React.forwardRef<HTMLDivElement, AutocompleteRowProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseAutocomplete.Row
-        ref={ref}
-        className={cn('flex gap-1', className)}
-        {...props}
-      />
-    )
+    return <BaseAutocomplete.Row ref={ref} className={cn('flex gap-1', className)} {...props} />
   }
 )
 
 AutocompleteRow.displayName = 'Autocomplete.Row'
 
 // Item
-interface AutocompleteItemProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Item> {
+interface AutocompleteItemProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Item
+> {
   className?: string
 }
 
@@ -388,26 +402,24 @@ const AutocompleteItem = React.forwardRef<HTMLDivElement, AutocompleteItemProps>
 AutocompleteItem.displayName = 'Autocomplete.Item'
 
 // Group
-interface AutocompleteGroupProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Group> {
+interface AutocompleteGroupProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Group
+> {
   className?: string
 }
 
 const AutocompleteGroup = React.forwardRef<HTMLDivElement, AutocompleteGroupProps>(
   ({ className, ...props }, ref) => {
-    return (
-      <BaseAutocomplete.Group
-        ref={ref}
-        className={cn('py-1', className)}
-        {...props}
-      />
-    )
+    return <BaseAutocomplete.Group ref={ref} className={cn('py-1', className)} {...props} />
   }
 )
 
 AutocompleteGroup.displayName = 'Autocomplete.Group'
 
 // GroupLabel
-interface AutocompleteGroupLabelProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.GroupLabel> {
+interface AutocompleteGroupLabelProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.GroupLabel
+> {
   className?: string
 }
 
@@ -430,7 +442,9 @@ const AutocompleteGroupLabel = React.forwardRef<HTMLDivElement, AutocompleteGrou
 AutocompleteGroupLabel.displayName = 'Autocomplete.GroupLabel'
 
 // Separator
-interface AutocompleteSeparatorProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Separator> {
+interface AutocompleteSeparatorProps extends React.ComponentPropsWithoutRef<
+  typeof BaseAutocomplete.Separator
+> {
   className?: string
 }
 
@@ -439,10 +453,7 @@ const AutocompleteSeparator = React.forwardRef<HTMLDivElement, AutocompleteSepar
     return (
       <BaseAutocomplete.Separator
         ref={ref}
-        className={cn(
-          '-mx-1 my-1 h-px bg-grey-200 dark:bg-grey-800',
-          className
-        )}
+        className={cn('-mx-1 my-1 h-px bg-grey-200 dark:bg-grey-800', className)}
         {...props}
       />
     )

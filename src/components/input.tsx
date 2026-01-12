@@ -1,29 +1,31 @@
-import * as React from 'react'
 import { Input as BaseInput } from '@base-ui/react/input'
+import * as React from 'react'
 import { cn } from '@/lib/utils'
 
 /**
  * Input component built with Base UI for accessibility
  * Implements Arcadia design system text inputs
- * 
+ *
  * Features:
  * - Automatic Field integration
  * - Focus visible indicators
  * - Error and validation states
  * - Disabled state support
- * 
+ *
  * @example
  * ```tsx
- * <Input 
- *   type="text" 
+ * <Input
+ *   type="text"
  *   placeholder="Enter your name"
  *   aria-label="Name"
  * />
  * ```
  */
 
-export interface InputProps
-  extends Omit<React.ComponentPropsWithoutRef<typeof BaseInput>, 'onChange'> {
+export interface InputProps extends Omit<
+  React.ComponentPropsWithoutRef<typeof BaseInput>,
+  'onChange'
+> {
   onValueChange?: (value: string) => void
   onChange?: React.ChangeEventHandler<HTMLInputElement>
 }

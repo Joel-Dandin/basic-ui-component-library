@@ -1,18 +1,18 @@
-import * as React from 'react'
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import { X } from 'lucide-react'
+import * as React from 'react'
 import { cn } from '@/lib/utils'
 
 /**
  * Dialog component built with Base UI for accessibility
  * Implements Arcadia design system modal patterns
- * 
+ *
  * Features:
  * - Keyboard accessible (Esc to close)
  * - Focus trap and restoration
  * - Backdrop click to dismiss
  * - Smooth animations
- * 
+ *
  * @example
  * ```tsx
  * <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -47,11 +47,7 @@ const DialogTrigger = React.forwardRef<
   HTMLButtonElement,
   React.ComponentPropsWithoutRef<typeof BaseDialog.Trigger>
 >(({ className, ...props }, ref) => (
-  <BaseDialog.Trigger
-    ref={ref}
-    className={cn(className)}
-    {...props}
-  />
+  <BaseDialog.Trigger ref={ref} className={cn(className)} {...props} />
 ))
 DialogTrigger.displayName = 'DialogTrigger'
 
@@ -80,10 +76,7 @@ const DialogViewport = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <BaseDialog.Viewport
     ref={ref}
-    className={cn(
-      'fixed inset-0 z-50 flex items-center justify-center p-4',
-      className
-    )}
+    className={cn('fixed inset-0 z-50 flex items-center justify-center p-4', className)}
     {...props}
   />
 ))
@@ -123,10 +116,7 @@ const DialogContent = React.forwardRef<
 ))
 DialogContent.displayName = 'DialogContent'
 
-const DialogHeader = ({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) => (
+const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn('flex flex-col space-y-1.5 text-center sm:text-left mb-4', className)}
     {...props}
@@ -134,10 +124,7 @@ const DialogHeader = ({
 )
 DialogHeader.displayName = 'DialogHeader'
 
-const DialogFooter = ({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) => (
+const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 mt-6', className)}
     {...props}
@@ -151,7 +138,10 @@ const DialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <BaseDialog.Title
     ref={ref}
-    className={cn('text-headline-s font-semibold text-brand-black dark:text-brand-white', className)}
+    className={cn(
+      'text-headline-s font-semibold text-brand-black dark:text-brand-white',
+      className
+    )}
     {...props}
   />
 ))

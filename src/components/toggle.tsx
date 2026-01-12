@@ -1,16 +1,16 @@
 /**
  * Toggle Component
- * 
+ *
  * A two-state button that can be on or off, following the Arcadia Atelier design system.
  * Built with Base UI for accessibility and Tailwind CSS for styling.
- * 
+ *
  * Features:
  * - Controlled and uncontrolled modes
  * - Keyboard navigation (Space, Enter to toggle)
  * - Clear visual pressed state
  * - WCAG 2.1 AA compliant
  * - Proper ARIA attributes (aria-pressed)
- * 
+ *
  * @example
  * ```tsx
  * <Toggle pressed={isEnabled} onPressedChange={setIsEnabled}>
@@ -19,10 +19,10 @@
  * ```
  */
 
-import * as React from 'react'
 import { Toggle as BaseToggle } from '@base-ui/react/toggle'
-import { cn } from '../lib/utils'
 import { cva, type VariantProps } from 'class-variance-authority'
+import * as React from 'react'
+import { cn } from '../lib/utils'
 
 const toggleVariants = cva(
   [
@@ -72,8 +72,7 @@ const toggleVariants = cva(
 )
 
 export interface ToggleProps
-  extends React.ComponentPropsWithoutRef<typeof BaseToggle>,
-    VariantProps<typeof toggleVariants> {}
+  extends React.ComponentPropsWithoutRef<typeof BaseToggle>, VariantProps<typeof toggleVariants> {}
 
 export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
   ({ className, variant, size, ...props }, ref) => {
