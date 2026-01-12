@@ -41,7 +41,7 @@ export interface SliderProps extends Omit<
   value?: number | number[]
   defaultValue?: number | number[]
   onValueChange?: (value: number | number[]) => void
-  onValueCommitted?: (value: number | readonly number[]) => void
+  onValueCommitted?: (value: number | number[]) => void
   min?: number
   max?: number
   step?: number
@@ -54,7 +54,7 @@ export interface SliderProps extends Omit<
 const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
   ({ className, value, defaultValue, ...props }, ref) => {
     // Ensure value is always an array for rendering thumbs
-    const getValueArray = () => {
+    const valueArray = React.useMemo(() => {
       if (Array.isArray(value)) {
         return value
       }
@@ -68,8 +68,7 @@ const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
         return [defaultValue]
       }
       return [0]
-    }
-    const valueArray = getValueArray()
+    }, [value, defaultValue])
 
     return (
       <BaseSlider.Root

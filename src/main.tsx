@@ -5,7 +5,9 @@ import App from './App.tsx'
 
 const rootElement = document.getElementById('root')
 if (!rootElement) {
-  throw new Error('Root element not found')
+  throw new Error(
+    'Root element with id "root" not found in the DOM. Ensure the HTML file includes <div id="root"></div>'
+  )
 }
 
 createRoot(rootElement).render(
