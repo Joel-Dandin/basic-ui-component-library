@@ -1188,9 +1188,10 @@ function DemoContent() {
                     className="w-full"
                     onClick={() =>
                       toastManager.add({
-                        title: 'Success',
-                        description: 'Changes saved',
+                        title: 'Very Long Success Title That Should Wrap Properly',
+                        description: 'This is a shorter message to test title wrapping',
                         type: 'success',
+                        timeout: 10000, // 10 seconds for testing
                       })
                     }
                   >
@@ -1206,6 +1207,7 @@ function DemoContent() {
                         title: 'Error',
                         description: 'Something went wrong',
                         type: 'error',
+                        timeout: 10000, // 10 seconds for testing
                       })
                     }
                   >
@@ -1219,8 +1221,9 @@ function DemoContent() {
                     onClick={() =>
                       toastManager.add({
                         title: 'Info',
-                        description: 'New features available',
+                        description: 'This is a very long message to test if the toast width is sufficient to display longer content properly without truncation or layout issues in both visible and hidden states',
                         type: 'loading',
+                        timeout: 10000, // 10 seconds for testing
                       })
                     }
                   >

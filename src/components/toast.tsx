@@ -41,8 +41,8 @@ interface ToastProviderProps extends React.ComponentPropsWithoutRef<typeof BaseT
 }
 
 const ToastProvider: React.FC<ToastProviderProps> = ({
-  limit = 3,
-  timeout = 5000,
+  limit = 10,
+  timeout = 10000,
   toastManager = stackedToastManager,
   ...props
 }) => {
@@ -76,9 +76,11 @@ const ToastViewport = React.forwardRef<HTMLDivElement, ToastViewportProps>(
         ref={ref}
         className={cn(
           'fixed bottom-0 right-0 z-[100]',
-          'flex flex-col-reverse gap-2',
-          'max-w-[420px] p-4',
+          'flex flex-col-reverse',
+          'max-w-[480px] min-w-[320px] w-full p-4',
           'pointer-events-none',
+          // Ensure hover and focus work for expansion
+          'outline-0',
           className
         )}
         {...props}
@@ -102,27 +104,47 @@ const ToastRoot = React.forwardRef<HTMLDivElement, ToastRootProps>(
         swipeDirection={swipeDirection}
         className={cn(
           'group pointer-events-auto',
-          'relative w-full overflow-hidden rounded-lg',
+          'relative w-full min-w-[320px] max-w-[480px]',
+          'overflow-hidden rounded-lg',
           'border border-grey-300 dark:border-grey-700',
           'bg-brand-white dark:bg-grey-900',
           'p-4 pr-8 shadow-xl',
+          // Text handling
+          'break-words',
+          // BaseUI stacking CSS variables - use CSS custom properties syntax
+          '[--gap:0.75rem] [--peek:0.75rem]',
+          '[--scale:calc(max(0,1-(var(--toast-index)*0.1)))]',
+          '[--shrink:calc(1-var(--scale))]',
+          '[--height:var(--toast-frontmost-height,var(--toast-height))]',
+          '[--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))]',
+          // Positioning and transforms for stacking
+          'absolute right-0 bottom-0 left-auto mr-0',
+          'origin-bottom',
+          'z-[calc(1000-var(--toast-index))]',
+          'h-[var(--height)]',
+          '[transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))]',
+          // Expanded state (when viewport is hovered or focused)
+          'data-[expanded]:[transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--offset-y)))]',
+          'data-[expanded]:h-[var(--toast-height)]',
+          // Animation states
           'data-[ending-style]:animate-out data-[ending-style]:fade-out-80',
+          'data-[starting-style]:animate-in data-[starting-style]:slide-in-from-right-full',
+          'data-[starting-style]:[transform:translateY(150%)]',
+          '[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(150%)]',
+          'data-[limited]:opacity-0',
+          // Swipe direction handling
           'data-[ending-style]:data-[swipe-direction=right]:slide-out-to-right-full',
           'data-[ending-style]:data-[swipe-direction=down]:slide-out-to-bottom-full',
-          'data-[starting-style]:animate-in data-[starting-style]:slide-in-from-right-full',
-          // Stacking
-          'data-[expanded]:translate-y-[var(--toast-offset-y)]',
+          // Transition for smooth stacking
+          '[transition:transform_0.5s_cubic-bezier(0.22,1,0.36,1),opacity_0.5s,height_0.15s]',
+          // Spacer after element for gap
+          'after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-[\'\']',
           // Type variants
           'data-[type=success]:border-success-500 dark:data-[type=success]:border-success-400',
           'data-[type=error]:border-error-500 dark:data-[type=error]:border-error-400',
           'data-[type=loading]:border-brand-accent',
           className
         )}
-        style={{
-          zIndex: 'calc(1000 - var(--toast-index))',
-          transform:
-            'scale(1 - calc(0.1 * var(--toast-index))) translateX(var(--toast-swipe-movement-x)) translateY(calc(var(--toast-swipe-movement-y) + (var(--toast-index) * -20%)))',
-        }}
         {...props}
       />
     )
@@ -142,8 +164,13 @@ const ToastContent = React.forwardRef<HTMLDivElement, ToastContentProps>(
       <BaseToast.Content
         ref={ref}
         className={cn(
-          'overflow-hidden transition-opacity duration-200',
-          'data-[behind]:opacity-0 data-[expanded]:opacity-100',
+          'overflow-hidden transition-opacity duration-250',
+          // Default: content is visible
+          'opacity-100',
+          // Hide content when behind other toasts (not the frontmost)
+          'data-[behind]:opacity-0',
+          // Ensure content is visible when expanded (viewport hovered/focused)
+          'data-[expanded]:opacity-100',
           className
         )}
         {...props}
@@ -164,7 +191,11 @@ const ToastTitle = React.forwardRef<HTMLHeadingElement, ToastTitleProps>(
     return (
       <BaseToast.Title
         ref={ref}
-        className={cn('text-sm font-semibold text-grey-900 dark:text-grey-100', className)}
+        className={cn(
+          'text-sm font-semibold text-grey-900 dark:text-grey-100',
+          'break-words leading-tight',
+          className
+        )}
         {...props}
       />
     )
@@ -185,7 +216,11 @@ const ToastDescription = React.forwardRef<HTMLParagraphElement, ToastDescription
     return (
       <BaseToast.Description
         ref={ref}
-        className={cn('text-sm text-grey-700 dark:text-grey-300 opacity-90', className)}
+        className={cn(
+          'text-sm text-grey-700 dark:text-grey-300 opacity-90',
+          'break-words leading-relaxed mt-1',
+          className
+        )}
         {...props}
       />
     )
