@@ -41,21 +41,21 @@ const toggleVariants = cva(
         default: [
           'bg-transparent hover:bg-grey-100 dark:hover:bg-grey-800',
           'text-grey-700 dark:text-grey-300',
-          'data-[state=on]:bg-grey-200 dark:data-[state=on]:bg-grey-700',
-          'data-[state=on]:text-grey-900 dark:data-[state=on]:text-grey-100',
+          'data-[pressed]:bg-grey-200 dark:data-[pressed]:bg-grey-700',
+          'data-[pressed]:text-grey-900 dark:data-[pressed]:text-grey-100',
         ],
         outline: [
           'border border-grey-300 dark:border-grey-700',
           'bg-transparent hover:bg-grey-100 dark:hover:bg-grey-800',
           'text-grey-900 dark:text-grey-100',
-          'data-[state=on]:bg-brand-accent data-[state=on]:text-brand-white',
-          'data-[state=on]:border-brand-accent',
+          'data-[pressed]:bg-brand-accent data-[pressed]:text-brand-white',
+          'data-[pressed]:border-brand-accent',
         ],
         accent: [
           'bg-grey-100 dark:bg-grey-800',
           'text-grey-900 dark:text-grey-100',
           'hover:bg-grey-200 dark:hover:bg-grey-700',
-          'data-[state=on]:bg-brand-accent data-[state=on]:text-brand-white',
+          'data-[pressed]:bg-brand-accent data-[pressed]:text-brand-white',
         ],
       },
       size: {

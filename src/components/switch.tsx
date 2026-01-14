@@ -52,7 +52,8 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
           'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent',
           // Unchecked state
           'bg-grey-300 dark:bg-grey-700',
-          // Checked state
+          // Checked state - try both possible selectors
+          'data-[checked]:bg-brand-accent',
           'data-[state=checked]:bg-brand-accent',
           // Disabled state
           'disabled:cursor-not-allowed disabled:opacity-50',
@@ -66,8 +67,9 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
             'pointer-events-none block h-5 w-5 rounded-pill bg-brand-white shadow-elevation1 ring-0 transition-transform duration-200 ease-in-out',
             // Unchecked position
             'translate-x-0',
-            // Checked position
-            'group-data-[state=checked]:translate-x-5'
+            // Checked position - try both possible selectors
+            'data-[checked]:translate-x-5',
+            'group-data-[checked]:translate-x-5'
           )}
         />
       </BaseSwitch.Root>

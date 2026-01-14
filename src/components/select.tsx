@@ -107,13 +107,9 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
 SelectTrigger.displayName = 'Select.Trigger'
 
 // Value
-interface SelectValueProps extends Omit<
-  React.ComponentPropsWithoutRef<typeof BaseSelect.Value>,
-  'render' | 'children'
-> {
+interface SelectValueProps extends React.ComponentPropsWithoutRef<typeof BaseSelect.Value> {
   className?: string
   placeholder?: string
-  children?: React.ReactNode | ((value: unknown) => React.ReactNode)
 }
 
 const SelectValue = React.forwardRef<HTMLSpanElement, SelectValueProps>(
@@ -126,20 +122,10 @@ const SelectValue = React.forwardRef<HTMLSpanElement, SelectValueProps>(
           'data-[placeholder]:text-grey-500 dark:data-[placeholder]:text-grey-400',
           className
         )}
-        render={(value) => {
-          // Show placeholder when no value is selected
-          if (value == null && placeholder) {
-            return <span>{placeholder}</span>
-          }
-          // Support function children for custom rendering
-          if (typeof children === 'function') {
-            return <>{children(value)}</>
-          }
-          // Default to static children
-          return <>{children}</>
-        }}
         {...props}
-      />
+      >
+        {children}
+      </BaseSelect.Value>
     )
   }
 )

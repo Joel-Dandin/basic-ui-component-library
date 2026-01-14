@@ -377,14 +377,10 @@ function DemoContent() {
                   </Field.Root>
                   <Field.Root>
                     <Field.Label>Search</Field.Label>
-                    <Field.Control
-                      render={
-                        <div className="relative">
-                          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-grey-500" />
-                          <Input placeholder="Search..." className="pl-9" />
-                        </div>
-                      }
-                    />
+                    <div className="relative">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-grey-500" />
+                      <Field.Control render={<Input placeholder="Search..." className="pl-9" />} />
+                    </div>
                   </Field.Root>
                 </div>
               </CardContent>
@@ -505,6 +501,10 @@ function DemoContent() {
                 <Select.Root
                   value={selectedFruit}
                   onValueChange={(val) => setSelectedFruit(val as string)}
+                  items={fruits.slice(0, 4).map((fruit) => ({
+                    value: fruit.toLowerCase(),
+                    label: fruit,
+                  }))}
                 >
                   <Select.Trigger className="w-full">
                     <Select.Value placeholder="Choose a fruit" />
@@ -545,7 +545,7 @@ function DemoContent() {
                       <Combobox.Popup>
                         <Combobox.List>
                           {(item: string) => (
-                            <Combobox.Item value={item}>
+                            <Combobox.Item key={item} value={item}>
                               <Combobox.ItemIndicator />
                               {item}
                             </Combobox.Item>
@@ -575,7 +575,7 @@ function DemoContent() {
                       <Autocomplete.Popup>
                         <Autocomplete.List>
                           {(item: string) => (
-                            <Autocomplete.Item value={item}>{item}</Autocomplete.Item>
+                            <Autocomplete.Item key={item} value={item}>{item}</Autocomplete.Item>
                           )}
                         </Autocomplete.List>
                       </Autocomplete.Popup>
@@ -654,9 +654,7 @@ function DemoContent() {
                         </Field.Root>
                       </div>
                       <DialogFooter>
-                        <DialogClose>
-                          <Button variant="secondary">Cancel</Button>
-                        </DialogClose>
+                        <DialogClose>Cancel</DialogClose>
                         <Button variant="primary" onClick={() => setDialogOpen(false)}>
                           Save
                         </Button>
@@ -679,20 +677,18 @@ function DemoContent() {
                   </AlertDialog.Trigger>
                   <AlertDialog.Portal>
                     <AlertDialog.Backdrop />
-                    <AlertDialog.Popup>
-                      <AlertDialog.Title>Are you sure?</AlertDialog.Title>
-                      <AlertDialog.Description>
-                        This action cannot be undone. This will permanently delete your account.
-                      </AlertDialog.Description>
-                      <div className="flex justify-end gap-3 mt-6">
-                        <AlertDialog.Close>
-                          <Button variant="secondary">Cancel</Button>
-                        </AlertDialog.Close>
-                        <AlertDialog.Action>
-                          <Button variant="primary">Delete</Button>
-                        </AlertDialog.Action>
-                      </div>
-                    </AlertDialog.Popup>
+                    <AlertDialog.Viewport>
+                      <AlertDialog.Popup>
+                        <AlertDialog.Title>Are you sure?</AlertDialog.Title>
+                        <AlertDialog.Description>
+                          This action cannot be undone. This will permanently delete your account.
+                        </AlertDialog.Description>
+                        <div className="flex justify-end gap-3 mt-6">
+                          <AlertDialog.Close>Cancel</AlertDialog.Close>
+                          <AlertDialog.Action variant="destructive">Delete</AlertDialog.Action>
+                        </div>
+                      </AlertDialog.Popup>
+                    </AlertDialog.Viewport>
                   </AlertDialog.Portal>
                 </AlertDialog.Root>
               </CardContent>
@@ -1389,14 +1385,32 @@ function DemoContent() {
   )
 }
 
+function ToastRenderer() {
+  const { toasts } = useToast()
+
+  return (
+    <Toast.Portal>
+      <Toast.Viewport>
+        {toasts.map((toast) => (
+          <Toast.Root key={toast.id} toast={toast}>
+            <Toast.Content>
+              {toast.title && <Toast.Title>{toast.title}</Toast.Title>}
+              {toast.description && <Toast.Description>{toast.description}</Toast.Description>}
+              <Toast.Close />
+            </Toast.Content>
+          </Toast.Root>
+        ))}
+      </Toast.Viewport>
+    </Toast.Portal>
+  )
+}
+
 function App() {
   return (
     <ThemeProvider defaultTheme="system" storageKey="arcadia-ui-theme">
       <Toast.Provider>
         <DemoContent />
-        <Toast.Portal>
-          <Toast.Viewport />
-        </Toast.Portal>
+        <ToastRenderer />
       </Toast.Provider>
     </ThemeProvider>
   )
