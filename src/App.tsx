@@ -77,6 +77,24 @@ import { Toggle } from './components/toggle'
 import { ToggleGroup } from './components/toggle-group'
 import { Toolbar } from './components/toolbar'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './components/tooltip'
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartGrid,
+  ChartXAxis,
+  ChartYAxis,
+  ChartLegend,
+  LineChart,
+  Line,
+  BarChart,
+  Bar,
+  AreaChart,
+  Area,
+  PieChart,
+  Pie,
+  Cell,
+} from './components/chart'
+import { getAutoColor, getColorArray } from './lib/chart-config'
 
 function ThemeToggle() {
   const { theme, setTheme } = useTheme()
@@ -113,6 +131,7 @@ function ThemeToggle() {
 
 function DemoContent() {
   const toastManager = useToast()
+  const { resolvedTheme } = useTheme()
 
   // Form state
   const [notifications, setNotifications] = React.useState(true)
@@ -1299,6 +1318,208 @@ function DemoContent() {
               </CardContent>
             </Card>
           </div>
+        </section>
+
+        <section className="mb-16">
+          <h2 className="text-headline-m mb-6 text-brand-black dark:text-brand-white">Charts</h2>
+          <p className="text-body-m text-grey-600 dark:text-grey-400 mb-6">
+            Recharts integration with automatic theme-aware coloring and consistent styling
+          </p>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            {/* Line Chart */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Line Chart</CardTitle>
+                <CardDescription>Revenue trend over time</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ChartContainer variant="ghost" size="md">
+                  <LineChart
+                    data={[
+                      { month: 'Jan', revenue: 4000, profit: 2400, expenses: 1600 },
+                      { month: 'Feb', revenue: 3000, profit: 1398, expenses: 1602 },
+                      { month: 'Mar', revenue: 5000, profit: 3800, expenses: 1200 },
+                      { month: 'Apr', revenue: 4500, profit: 3000, expenses: 1500 },
+                      { month: 'May', revenue: 6000, profit: 4800, expenses: 1200 },
+                      { month: 'Jun', revenue: 5500, profit: 3900, expenses: 1600 },
+                    ]}
+                  >
+                    <ChartGrid />
+                    <ChartXAxis dataKey="month" />
+                    <ChartYAxis />
+                    <ChartTooltip />
+                    <ChartLegend />
+                    <Line
+                      type="monotone"
+                      dataKey="revenue"
+                      stroke={getAutoColor(0, resolvedTheme as any)}
+                      strokeWidth={2}
+                      dot={{ r: 4 }}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="profit"
+                      stroke={getAutoColor(1, resolvedTheme as any)}
+                      strokeWidth={2}
+                      dot={{ r: 4 }}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="expenses"
+                      stroke={getAutoColor(2, resolvedTheme as any)}
+                      strokeWidth={2}
+                      dot={{ r: 4 }}
+                    />
+                  </LineChart>
+                </ChartContainer>
+              </CardContent>
+            </Card>
+
+            {/* Bar Chart */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Bar Chart</CardTitle>
+                <CardDescription>Sales by category</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ChartContainer variant="ghost" size="md">
+                  <BarChart
+                    data={[
+                      { category: 'Electronics', sales: 4000 },
+                      { category: 'Clothing', sales: 3000 },
+                      { category: 'Food', sales: 2000 },
+                      { category: 'Books', sales: 2780 },
+                      { category: 'Toys', sales: 1890 },
+                      { category: 'Sports', sales: 2390 },
+                    ]}
+                  >
+                    <ChartGrid />
+                    <ChartXAxis dataKey="category" />
+                    <ChartYAxis />
+                    <ChartTooltip />
+                    <Bar
+                      dataKey="sales"
+                      fill={getAutoColor(0, resolvedTheme as any)}
+                      radius={[6, 6, 0, 0]}
+                    />
+                  </BarChart>
+                </ChartContainer>
+              </CardContent>
+            </Card>
+
+            {/* Area Chart */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Area Chart</CardTitle>
+                <CardDescription>User growth over quarters</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ChartContainer variant="ghost" size="md">
+                  <AreaChart
+                    data={[
+                      { quarter: 'Q1', users: 4000, newUsers: 2400 },
+                      { quarter: 'Q2', users: 5500, newUsers: 1800 },
+                      { quarter: 'Q3', users: 7200, newUsers: 2900 },
+                      { quarter: 'Q4', users: 8900, newUsers: 3200 },
+                    ]}
+                  >
+                    <ChartGrid />
+                    <ChartXAxis dataKey="quarter" />
+                    <ChartYAxis />
+                    <ChartTooltip />
+                    <ChartLegend />
+                    <Area
+                      type="monotone"
+                      dataKey="users"
+                      stackId="1"
+                      stroke={getAutoColor(0, resolvedTheme as any)}
+                      fill={getAutoColor(0, resolvedTheme as any)}
+                      fillOpacity={0.6}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="newUsers"
+                      stackId="2"
+                      stroke={getAutoColor(1, resolvedTheme as any)}
+                      fill={getAutoColor(1, resolvedTheme as any)}
+                      fillOpacity={0.6}
+                    />
+                  </AreaChart>
+                </ChartContainer>
+              </CardContent>
+            </Card>
+
+            {/* Pie Chart */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Pie Chart</CardTitle>
+                <CardDescription>Market share distribution</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ChartContainer variant="ghost" size="md">
+                  <PieChart>
+                    <Pie
+                      data={[
+                        { name: 'Product A', value: 400 },
+                        { name: 'Product B', value: 300 },
+                        { name: 'Product C', value: 200 },
+                        { name: 'Product D', value: 278 },
+                        { name: 'Product E', value: 189 },
+                      ]}
+                      cx="50%"
+                      cy="50%"
+                      labelLine={false}
+                      label={(entry: any) => {
+                        const { name, percent } = entry
+                        return `${name}: ${((percent ?? 0) * 100).toFixed(0)}%`
+                      }}
+                      outerRadius={80}
+                      fill="#8884d8"
+                      dataKey="value"
+                    >
+                      {[0, 1, 2, 3, 4].map((index) => (
+                        <Cell
+                          key={`cell-${index}`}
+                          fill={getAutoColor(index, resolvedTheme as any)}
+                        />
+                      ))}
+                    </Pie>
+                    <ChartTooltip />
+                  </PieChart>
+                </ChartContainer>
+              </CardContent>
+            </Card>
+          </div>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Auto-Color Assignment</CardTitle>
+              <CardDescription>
+                Charts automatically use theme-aware colors from your design system
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                <p className="text-body-s text-grey-600 dark:text-grey-400">
+                  Use <code className="px-2 py-1 bg-grey-200 dark:bg-grey-800 rounded text-body-s">getAutoColor(index, theme)</code> to automatically assign colors based on your brand palette:
+                </p>
+                <div className="flex gap-2 flex-wrap">
+                  {getColorArray(6, resolvedTheme as any).map((color, i) => (
+                    <div key={i} className="flex items-center gap-2">
+                      <div
+                        className="w-8 h-8 rounded-md border border-grey-300 dark:border-grey-700"
+                        style={{ backgroundColor: color }}
+                      />
+                      <span className="text-caption text-grey-600 dark:text-grey-400">
+                        Color {i + 1}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </section>
 
         <section className="mb-16">

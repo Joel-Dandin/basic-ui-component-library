@@ -216,5 +216,54 @@ export type {
 
 export { ThemeProvider, useTheme } from './components/theme-provider'
 
+// Charts
+export {
+  ChartContainer,
+  ChartTooltip,
+  ChartGrid,
+  ChartXAxis,
+  ChartYAxis,
+  ChartLegend,
+  // Re-exported Recharts components
+  LineChart,
+  BarChart,
+  AreaChart,
+  PieChart,
+  RadarChart,
+  ScatterChart,
+  ComposedChart,
+  Line,
+  Bar,
+  Area,
+  Pie,
+  Radar,
+  Scatter,
+  Cell,
+  RadialBarChart,
+  RadialBar,
+} from './components/chart'
+
+export type {
+  ChartContainerProps,
+  ChartTooltipProps,
+  ChartGridProps,
+  ChartXAxisProps,
+  ChartYAxisProps,
+  ChartLegendProps,
+} from './components/chart'
+
+// Chart utilities
+export {
+  getChartColors,
+  getAutoColor,
+  getColorArray,
+  defaultChartConfig,
+  getResponsiveConfig,
+  lightChartColors,
+  darkChartColors,
+} from './lib/chart-config'
+
+export type { ChartTheme, ChartConfig } from './lib/chart-config'
+
 // Utilities
 export { cn } from './lib/utils'
